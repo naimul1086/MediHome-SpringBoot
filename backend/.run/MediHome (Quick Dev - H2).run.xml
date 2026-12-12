@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="MediHome (Quick Dev - H2)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.medihome.MediHomeApplication" />
+    <module name="medihome-backend" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=dev --spring.datasource.url=jdbc:h2:mem:medihome_dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1 --spring.datasource.driver-class-name=org.h2.Driver --spring.datasource.username=sa --spring.datasource.password=" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

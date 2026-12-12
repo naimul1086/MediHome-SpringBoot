@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="medicines.pageTitle">Medicines - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" class="active" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu">
+              <a href="/pages/login.html" data-i18n="nav.login">Login</a>
+              <a href="/pages/signup.html" data-i18n="nav.signup">Signup</a>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header-row">
+        <h1 class="page-title" data-i18n="medicines.heading">Our Medicines</h1>
+        <a href="/pages/upload-prescription.html" class="btn btn-secondary">
+          <i data-lucide="file-up"></i>
+          <span data-i18n="medicines.uploadRx">Upload Prescription</span>
+        </a>
+      </div>
+
+      <div class="filter-section">
+        <form id="filterForm" class="filter-form">
+          <div class="search-bar">
+            <input type="text" id="searchInput" name="search" class="filter-select" data-i18n-placeholder="medicines.searchPlaceholder" placeholder="Search medicines by name or category...">
+          </div>
+          <div class="filter-options">
+            <div class="filter-group">
+              <label for="categorySelect" class="filter-label" data-i18n="medicines.category">Category</label>
+              <select id="categorySelect" name="category" class="filter-select">
+                <option value="" data-i18n="medicines.allCategories">All Categories</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="priceRangeSelect" class="filter-label" data-i18n="medicines.priceRange">Price Range</label>
+              <select id="priceRangeSelect" name="price_range" class="filter-select">
+                <option value="all" data-i18n="medicines.allPrices">All Prices</option>
+                <option value="under100" data-i18n="medicines.under100">Under ৳100</option>
+                <option value="100to300" data-i18n="medicines.range100to300">৳100 - ৳300</option>
+                <option value="300to500" data-i18n="medicines.range300to500">৳300 - ৳500</option>
+                <option value="over500" data-i18n="medicines.over500">Over ৳500</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="availabilitySelect" class="filter-label" data-i18n="medicines.availability">Availability</label>
+              <select id="availabilitySelect" name="availability" class="filter-select">
+                <option value="all" data-i18n="medicines.all">All</option>
+                <option value="in_stock" data-i18n="status.inStock">In Stock</option>
+                <option value="low_stock" data-i18n="status.lowStock">Low Stock</option>
+                <option value="out_of_stock" data-i18n="status.outOfStock">Out of Stock</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="ratingSelect" class="filter-label" data-i18n="medicines.rating">Rating</label>
+              <select id="ratingSelect" name="rating" class="filter-select">
+                <option value="all" data-i18n="medicines.allRatings">All Ratings</option>
+                <option value="4" data-i18n="medicines.rating4Up">4 &amp; Up</option>
+                <option value="3" data-i18n="medicines.rating3Up">3 &amp; Up</option>
+                <option value="2" data-i18n="medicines.rating2Up">2 &amp; Up</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-buttons">
+            <button type="submit" class="filter-btn apply-filter">
+              <i data-lucide="search"></i>
+              <span data-i18n="medicines.applyFilters">Apply Filters</span>
+            </button>
+            <button type="button" id="resetFilterBtn" class="filter-btn reset-filter">
+              <i data-lucide="rotate-ccw"></i>
+              <span data-i18n="common.reset">Reset</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="medicine-grid" id="medicineGrid">
+        <p class="glass-subcard" data-i18n="medicines.loading">Loading medicines...</p>
+      </div>
+
+      <div class="pagination" id="paginationContainer"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 data-i18n="footer.aboutTitle">About MediHome</h3>
+          <p data-i18n="footer.aboutDesc">Your trusted online pharmacy in Bangladesh, providing genuine medicines and healthcare products at your doorstep.</p>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.newsletterTitle">Newsletter</h3>
+          <p data-i18n="footer.newsletterDesc">Subscribe to our newsletter for the latest updates and exclusive offers.</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" data-i18n-placeholder="footer.newsletterPlaceholder" placeholder="Your email address" name="email" required>
+            <button type="submit" class="newsletter-button" data-i18n="footer.subscribe">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.servicesTitle">Services</h3>
+          <ul>
+            <li><a href="/pages/services.html" data-i18n="footer.serviceDelivery">Medicine Delivery</a></li>
+            <li><a href="/pages/coming-soon.html?feature=health_consultation" data-i18n="footer.serviceConsultation">Health Consultation</a></li>
+            <li><a href="/pages/upload-prescription.html" data-i18n="footer.servicePrescription">Prescription Upload</a></li>
+            <li><a href="/pages/coming-soon.html?feature=lab_tests" data-i18n="footer.serviceLabTests">Lab Tests</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.quickLinksTitle">Quick Links</h3>
+          <ul>
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/about.html" data-i18n="footer.aboutUs">About Us</a></li>
+            <li><a href="/pages/contact.html" data-i18n="footer.contactUs">Contact Us</a></li>
+            <li><a href="/pages/dashboard.html#tracking" data-i18n="footer.trackOrder">Track Order</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p data-i18n="footer.copyright">&copy; 2025 MediHome. All Rights Reserved. | Created by Naimul Islam | Dhaka, Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="loginModalClose" data-i18n-aria="common.closeModal" aria-label="Close modal">&times;</button>
+      <h2 class="popup-title" data-i18n="medicines.quickLoginTitle">Login to MediHome</h2>
+      <form id="quickLoginForm">
+        <div class="form-group">
+          <label for="loginEmail" data-i18n="medicines.email">Email</label>
+          <input type="email" id="loginEmail" name="email" class="form-control" data-i18n-placeholder="medicines.emailPlaceholder" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="medicines.password">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-control" data-i18n-placeholder="medicines.passwordPlaceholder" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="medicines.loginBtn">Login</button>
+      </form>
+      <p class="popup-footer"><span data-i18n="medicines.noAccount">Don't have an account?</span> <a href="/pages/signup.html" data-i18n="medicines.signupHere">Signup here</a></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/medicines.js"></script>
+</body>
+</html>

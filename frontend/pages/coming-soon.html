@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="comingSoon.pageTitle">Coming Soon - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="floating-page-controls">
+    <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+      <i data-lucide="moon"></i>
+    </button>
+  </div>
+  <div class="coming-soon-container">
+    <div class="coming-soon-content">
+      <div class="stat-icon"><i data-lucide="wrench" class="coming-soon-icon"></i></div>
+      <h1 data-i18n="comingSoon.heading">Coming Soon</h1>
+      <p id="featureText" data-i18n="comingSoon.defaultText">This feature is under active development.</p>
+      <p data-i18n="comingSoon.subtext">We're working hard to bring you this feature. Please check back later!</p>
+      <a href="/pages/services.html" class="back-btn">
+        <i data-lucide="arrow-left"></i>
+        <span data-i18n="comingSoon.backToServices">Back to Services</span>
+      </a>
+    </div>
+  </div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    (async function () {
+      if (window.MediHomeI18n?.ready) await window.MediHomeI18n.ready;
+      const rawFeature = new URLSearchParams(window.location.search).get('feature') || '';
+      const normalizedKey = rawFeature.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_');
+
+      function updateFeatureCopy() {
+        const el = document.getElementById('featureText');
+        if (!el) return;
+        const i18n = window.MediHomeI18n;
+        if (!rawFeature || !i18n) {
+          el.textContent = i18n ? i18n.t('comingSoon.defaultText') : 'This feature is under active development.';
+          return;
+        }
+        const dictKey = `comingSoon.features.${normalizedKey}`;
+        const translatedName = i18n.t(dictKey, null, '');
+        const fallbackName = rawFeature.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+        const featureName = translatedName && translatedName !== dictKey ? translatedName : fallbackName;
+        el.textContent = i18n.t('comingSoon.featureTemplate', { feature: featureName });
+      }
+
+      updateFeatureCopy();
+      window.addEventListener('medihome:langchange', updateFeatureCopy);
+    })();
+  </script>
+</body>
+</html>

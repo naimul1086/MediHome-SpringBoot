@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="confirmation.pageTitle">Order Confirmation - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu"></div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="order-confirmation-page">
+    <div class="container">
+      <div class="confirmation-container">
+        <div class="success-icon">
+          <i data-lucide="check-circle"></i>
+        </div>
+        <h1 class="confirmation-title" data-i18n="confirmation.heading">Order Placed Successfully!</h1>
+        <p class="confirmation-message" data-i18n="confirmation.message">Thank you for your order. Your order has been placed successfully and will be processed shortly.</p>
+
+        <div class="order-details" id="orderDetailsBox">
+          <h3 data-i18n="confirmation.orderDetails">Order Details</h3>
+          <p data-i18n="confirmation.loadingDetails">Loading order details...</p>
+        </div>
+
+        <div class="order-items">
+          <h3 data-i18n="confirmation.orderedItems">Ordered Items</h3>
+          <div class="table-container">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th data-i18n="confirmation.colProduct">Product</th>
+                  <th data-i18n="confirmation.colQuantity">Quantity</th>
+                  <th data-i18n="confirmation.colPrice">Price</th>
+                  <th data-i18n="confirmation.colTotal">Total</th>
+                </tr>
+              </thead>
+              <tbody id="orderedItemsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <a href="#" class="btn btn-primary" id="downloadInvoiceBtn">
+            <i data-lucide="download"></i>
+            <span data-i18n="confirmation.downloadInvoice">View / Download Invoice</span>
+          </a>
+          <a href="/pages/medicines.html" class="btn btn-secondary">
+            <i data-lucide="shopping-bag"></i>
+            <span data-i18n="confirmation.backToShop">Back to Shop</span>
+          </a>
+          <a href="/pages/dashboard.html" class="btn btn-outline">
+            <i data-lucide="user"></i>
+            <span data-i18n="confirmation.goToDashboard">Go to Dashboard</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/order-confirmation.js"></script>
+</body>
+</html>

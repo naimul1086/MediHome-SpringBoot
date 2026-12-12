@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medihome-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medihome}
+      POSTGRES_USER: ${POSTGRES_USER:-medihome}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medihome_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - medihome_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medihome} -d ${POSTGRES_DB:-medihome}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medihome-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-medihome}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-medihome}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-medihome_dev_password}
+      SERVER_PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-to-a-32-plus-char-secret}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-MediHome <noreply@medihome.local>}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost,http://localhost:3000,http://localhost:8080}
+      MEDIHOME_ADMIN_EMAIL: ${MEDIHOME_ADMIN_EMAIL:-}
+      MEDIHOME_ADMIN_PASSWORD: ${MEDIHOME_ADMIN_PASSWORD:-}
+      MEDIHOME_ADMIN_NAME: ${MEDIHOME_ADMIN_NAME:-MediHome Admin}
+    ports:
+      - "8080:8080"
+    volumes:
+      - medihome_storage:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: medihome-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  medihome_pgdata:
+  medihome_storage:

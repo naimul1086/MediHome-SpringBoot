@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="details.pageTitle">Medicine Details - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" class="active" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu">
+              <a href="/pages/login.html" data-i18n="nav.login">Login</a>
+              <a href="/pages/signup.html" data-i18n="nav.signup">Signup</a>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="medicine-container" id="medicineDetailContainer">
+        <div class="medicine-image-container">
+          <img src="/assets/images/defaultMed.png" alt="Medicine" class="medicine-image" id="medImage">
+        </div>
+        <div class="medicine-info">
+          <h1 class="medicine-name" id="medName" data-i18n="common.loading">Loading...</h1>
+          <div class="medicine-price" id="medPrice">৳0.00</div>
+          <div class="medicine-rating">
+            <div class="stars" id="medStars"></div>
+            <div class="rating-text" id="medRatingText">0.0</div>
+          </div>
+          <div class="stock-info" id="medStockInfo"></div>
+          <div class="medicine-description">
+            <p id="medDescription"></p>
+            <ul class="medicine-details-list">
+              <li><i data-lucide="check-circle"></i> <span data-i18n="details.bullet1">Quality assured healthcare product</span></li>
+              <li><i data-lucide="check-circle"></i> <span data-i18n="details.bullet2">Fast-acting formula</span></li>
+              <li><i data-lucide="check-circle"></i> <span data-i18n="details.bullet3">Clinically tested</span></li>
+              <li><i data-lucide="check-circle"></i> <span data-i18n="details.bullet4">Safe when used as directed</span></li>
+            </ul>
+          </div>
+
+          <div class="quantity-selector">
+            <label for="medQuantityInput" style="font-weight:600; margin:0;" data-i18n="details.quantityLabel">Quantity:</label>
+            <button type="button" class="btn btn-outline" id="qtyDecrease" data-i18n-aria="details.decreaseQty" aria-label="Decrease quantity"><i data-lucide="minus"></i></button>
+            <input type="number" id="medQuantityInput" class="form-control" value="1" min="1">
+            <button type="button" class="btn btn-outline" id="qtyIncrease" data-i18n-aria="details.increaseQty" aria-label="Increase quantity"><i data-lucide="plus"></i></button>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-primary" id="addToCartBtn">
+              <i data-lucide="shopping-cart"></i>
+              <span data-i18n="details.addToCart">Add to Cart</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="buyNowBtn">
+              <i data-lucide="zap"></i>
+              <span data-i18n="details.buyNow">Buy Now</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recommended-medicines">
+        <h2 class="section-title" data-i18n="details.recommendedTitle">You May Also Need</h2>
+        <div class="medicines-grid" id="recommendedGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 data-i18n="footer.aboutTitle">About MediHome</h3>
+          <p data-i18n="footer.aboutDesc">Your trusted online pharmacy in Bangladesh, providing genuine medicines and healthcare products at your doorstep.</p>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.newsletterTitle">Newsletter</h3>
+          <p data-i18n="footer.newsletterDesc">Subscribe to our newsletter for the latest updates and exclusive offers.</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" data-i18n-placeholder="footer.newsletterPlaceholder" placeholder="Your email address" name="email" required>
+            <button type="submit" class="newsletter-button" data-i18n="footer.subscribe">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.quickLinksTitle">Quick Links</h3>
+          <ul>
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicines">Medicines</a></li>
+            <li><a href="/pages/about.html" data-i18n="footer.aboutUs">About Us</a></li>
+            <li><a href="/pages/contact.html" data-i18n="footer.contactUs">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p data-i18n="footer.copyright">&copy; 2025 MediHome. All Rights Reserved. | Created by Naimul Islam | Dhaka, Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/view-details.js"></script>
+</body>
+</html>

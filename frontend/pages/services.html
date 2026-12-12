@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="services.pageTitle">Our Services - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" class="active" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu"></div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-section">
+        <h1 class="hero-title" data-i18n="services.heroTitle">Our Healthcare Services</h1>
+        <p class="hero-subtitle" data-i18n="services.heroSubtitle">Comprehensive healthcare solutions designed to meet all your medical needs with convenience and quality care.</p>
+      </section>
+
+      <section class="main-services" style="margin-bottom: 36px;">
+        <h2 class="section-title" data-i18n="services.coreTitle">Core Services</h2>
+        <div class="services-grid">
+          <div class="service-card glass-card-interactive">
+            <div class="service-icon"><i data-lucide="video"></i></div>
+            <h3 class="service-title" data-i18n="services.onlineConsultTitle">Online Consultation</h3>
+            <p class="service-description" data-i18n="services.onlineConsultDesc">Connect with licensed doctors for medical advice, prescriptions, and follow-up consultations from home.</p>
+            <button type="button" class="service-button" id="consultationBtn" data-i18n="services.learnMore">Learn More</button>
+          </div>
+          <div class="service-card glass-card-interactive">
+            <div class="service-icon"><i data-lucide="truck"></i></div>
+            <h3 class="service-title" data-i18n="services.homeDeliveryTitle">Home Delivery</h3>
+            <p class="service-description" data-i18n="services.homeDeliveryDesc">Fast and reliable medicine delivery service bringing your prescribed medications right to your doorstep.</p>
+            <button type="button" class="service-button" id="deliveryBtn" data-i18n="services.learnMore">Learn More</button>
+          </div>
+          <div class="service-card glass-card-interactive">
+            <div class="service-icon"><i data-lucide="file-up"></i></div>
+            <h3 class="service-title" data-i18n="services.rxUploadTitle">Prescription Upload</h3>
+            <p class="service-description" data-i18n="services.rxUploadDesc">Easily upload your prescriptions through our secure platform and get your medicines delivered.</p>
+            <button type="button" class="service-button" id="prescriptionBtn" data-i18n="services.learnMore">Learn More</button>
+          </div>
+          <div class="service-card glass-card-interactive">
+            <div class="service-icon"><i data-lucide="stethoscope"></i></div>
+            <h3 class="service-title" data-i18n="services.checkupTitle">Health Checkup</h3>
+            <p class="service-description" data-i18n="services.checkupDesc">Comprehensive health screening packages designed for early detection and prevention of diseases.</p>
+            <button type="button" class="service-button" id="checkupBtn" data-i18n="services.learnMore">Learn More</button>
+          </div>
+          <div class="service-card glass-card-interactive">
+            <div class="service-icon"><i data-lucide="bell"></i></div>
+            <h3 class="service-title" data-i18n="services.reminderTitle">Medicine Reminder</h3>
+            <p class="service-description" data-i18n="services.reminderDesc">Smart medication management system that helps you never miss your scheduled doses.</p>
+            <button type="button" class="service-button" id="reminderBtn" data-i18n="services.learnMore">Learn More</button>
+          </div>
+          <div class="service-card glass-card-interactive">
+            <div class="service-icon"><i data-lucide="headset"></i></div>
+            <h3 class="service-title" data-i18n="services.emergencyTitle">Emergency Support</h3>
+            <p class="service-description" data-i18n="services.emergencyDesc">24/7 urgent medical assistance with quick response times and pharmacist guidance.</p>
+            <button type="button" class="service-button" id="emergencyBtn" data-i18n="services.learnMore">Learn More</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="specialized-services">
+        <h2 class="section-title" data-i18n="services.specializedTitle">Specialized Services</h2>
+        <div class="specialized-grid">
+          <div class="specialized-card glass-card-interactive">
+            <div class="specialized-icon"><i data-lucide="activity"></i></div>
+            <h3 class="specialized-title" data-i18n="services.chronicTitle">Chronic Care Management</h3>
+            <p class="specialized-description" data-i18n="services.chronicDesc">Long-term health condition support with personalized care plans and regular monitoring.</p>
+            <button type="button" class="specialized-button" data-i18n="services.getStarted">Get Started</button>
+          </div>
+          <div class="specialized-card glass-card-interactive">
+            <div class="specialized-icon"><i data-lucide="syringe"></i></div>
+            <h3 class="specialized-title" data-i18n="services.vaccinationTitle">Vaccination Services</h3>
+            <p class="specialized-description" data-i18n="services.vaccinationDesc">Home vaccination programs for all ages with certified healthcare professionals.</p>
+            <button type="button" class="specialized-button" data-i18n="services.getStarted">Get Started</button>
+          </div>
+          <div class="specialized-card glass-card-interactive">
+            <div class="specialized-icon"><i data-lucide="flask"></i></div>
+            <h3 class="specialized-title" data-i18n="services.labTitle">Lab Tests at Home</h3>
+            <p class="specialized-description" data-i18n="services.labDesc">Sample collection and testing services conducted in the comfort of your home.</p>
+            <button type="button" class="specialized-button" data-i18n="services.getStarted">Get Started</button>
+          </div>
+          <div class="specialized-card glass-card-interactive">
+            <div class="specialized-icon"><i data-lucide="users"></i></div>
+            <h3 class="specialized-title" data-i18n="services.elderlyTitle">Elderly Care</h3>
+            <p class="specialized-description" data-i18n="services.elderlyDesc">Specialized senior healthcare services focused on the unique needs of elderly patients.</p>
+            <button type="button" class="specialized-button" data-i18n="services.getStarted">Get Started</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h2 data-i18n="services.ctaTitle">Ready to Order Your Medicines?</h2>
+        <p data-i18n="services.ctaSubtitle">Browse over 120+ authentic medicines or upload your prescription in seconds.</p>
+        <div class="hero-cta-group" style="justify-content:center;">
+          <a href="/pages/medicines.html" class="btn btn-primary" data-i18n="services.browseMedicines">Browse Medicines</a>
+          <a href="/pages/upload-prescription.html" class="btn btn-outline" data-i18n="services.uploadPrescription">Upload Prescription</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 data-i18n="footer.aboutTitle">About MediHome</h3>
+          <p data-i18n="footer.aboutDesc">Your trusted online pharmacy in Bangladesh, providing genuine medicines and healthcare products at your doorstep.</p>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.newsletterTitle">Newsletter</h3>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" data-i18n-placeholder="footer.newsletterPlaceholder" placeholder="Your email address" name="email" required>
+            <button type="submit" class="newsletter-button" data-i18n="footer.subscribe">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.quickLinksTitle">Quick Links</h3>
+          <ul>
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicines">Medicines</a></li>
+            <li><a href="/pages/about.html" data-i18n="footer.aboutUs">About Us</a></li>
+            <li><a href="/pages/contact.html" data-i18n="footer.contactUs">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p data-i18n="footer.copyright">&copy; 2025 MediHome. All Rights Reserved. | Created by Naimul Islam | Dhaka, Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/services.js"></script>
+</body>
+</html>

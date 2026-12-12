@@ -1,0 +1,205 @@
+/* ==========================================================================
+   MediHome Global Base Styles & Typography Discipline
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 75% 42% at 12% -4%, var(--bg-ambient-1), transparent 62%),
+    radial-gradient(ellipse 65% 38% at 88% 2%, var(--bg-ambient-2), transparent 58%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--duration-base) var(--ease-smooth),
+              color var(--duration-base) var(--ease-smooth);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:root[lang="bn"] {
+  --font-display: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Noto Sans Bengali', 'Hind Siliguri', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --letter-spacing-body: 0;
+}
+
+:root[lang="bn"] body {
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+:root[lang="bn"] h1,
+:root[lang="bn"] h2,
+:root[lang="bn"] h3,
+:root[lang="bn"] h4,
+:root[lang="bn"] h5,
+:root[lang="bn"] h6 {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Tabular Numerals for Tables, Metrics, Prices, Invoices */
+.tabular-nums,
+.stat-number,
+.product-price,
+.medicine-price,
+.medicine-card-price,
+.order-id,
+.price,
+.cart-count,
+.data-table td,
+.orders-table td,
+.items-table td,
+.product-table td,
+#order-subtotal,
+#order-delivery,
+#order-tax,
+#order-discount-amount,
+#order-total,
+#invSubtotal,
+#invDelivery,
+#invDiscount,
+#invTax,
+#invTotal {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible Keyboard Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Main Layout Spacing */
+.main-content {
+  padding: 36px 0 72px;
+  min-height: calc(100vh - var(--header-height) - 240px);
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.025em;
+}
+
+.section-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+/* Lucide Inline SVG System Alignment */
+.lucide-icon {
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Subtle Page Entrance */
+@keyframes mhFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content,
+.popup-container,
+.review-container,
+.verify-card,
+.invoice-container,
+.chat-shell {
+  animation: mhFadeIn var(--duration-slow) var(--ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

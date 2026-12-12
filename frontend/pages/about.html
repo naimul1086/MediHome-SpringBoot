@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="about.pageTitle">About Us - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" class="active" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu"></div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-section">
+        <h1 class="hero-title" data-i18n="about.heroTitle">About MediHome</h1>
+        <p class="hero-subtitle" data-i18n="about.heroSubtitle">Your trusted online pharmacy in Bangladesh, providing genuine medicines and healthcare products at your doorstep.</p>
+      </section>
+
+      <section class="creator-section">
+        <h2 class="section-title" data-i18n="about.creatorSection">Meet the Creator</h2>
+        <div class="creator-card">
+          <div class="creator-content">
+            <div class="creator-image">
+              <img src="/assets/images/admin.jpg" alt="Naimul Islam" class="creator-photo">
+            </div>
+            <div class="creator-info">
+              <h3 class="creator-name" data-i18n="about.creatorName">Naimul Islam</h3>
+              <p class="creator-title" data-i18n="about.creatorRole">Full Stack Developer &amp; Healthcare Enthusiast</p>
+              <div class="creator-details">
+                <div class="detail-item"><i data-lucide="building-2"></i><span class="detail-text" data-i18n="about.university">Northern University Bangladesh</span></div>
+                <div class="detail-item"><i data-lucide="award"></i><span class="detail-text" data-i18n="about.department">Computer Science &amp; Engineering</span></div>
+                <div class="detail-item"><i data-lucide="calendar"></i><span class="detail-text" data-i18n="about.batch">Batch: 2023-2027</span></div>
+                <div class="detail-item"><i data-lucide="map-pin"></i><span class="detail-text" data-i18n="about.location">Dhaka, Bangladesh</span></div>
+              </div>
+              <div class="social-links">
+                <a href="https://facebook.com/naimul.islam.1086" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i data-lucide="globe"></i></a>
+                <a href="https://github.com/naimul1086" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i data-lucide="globe"></i></a>
+                <a href="https://www.linkedin.com/in/naimul1086/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i data-lucide="globe"></i></a>
+                <a href="mailto:naimulislam1086nub@gmail.com" class="social-link" aria-label="Email"><i data-lucide="mail"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission-vision-section">
+        <h2 class="section-title" data-i18n="about.missionVision">Mission &amp; Vision</h2>
+        <div class="mv-container">
+          <div class="mv-card">
+            <div class="mv-icon"><i data-lucide="target"></i></div>
+            <h3 class="mv-title" data-i18n="about.missionTitle">Our Mission</h3>
+            <p class="mv-description" data-i18n="about.missionDesc">To make genuine healthcare products and pharmacy guidance accessible to everyone across Bangladesh with fast delivery and transparent pricing.</p>
+          </div>
+          <div class="mv-card">
+            <div class="mv-icon"><i data-lucide="eye"></i></div>
+            <h3 class="mv-title" data-i18n="about.visionTitle">Our Vision</h3>
+            <p class="mv-description" data-i18n="about.visionDesc">To become the most reliable digital healthcare companion, combining licensed pharmacy care with modern technology.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section">
+        <h2 class="section-title" data-i18n="about.whyTitle">Why Choose MediHome</h2>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feature-icon"><i data-lucide="truck"></i></div><h3 class="feature-title" data-i18n="home.featFastTitle">Fast Delivery</h3><p class="feature-description" data-i18n="about.featFastDesc">Prompt doorstep medicine delivery across Dhaka and nationwide.</p></div>
+          <div class="feature-card"><div class="feature-icon"><i data-lucide="shield-check"></i></div><h3 class="feature-title" data-i18n="home.featGenuineTitle">100% Genuine</h3><p class="feature-description" data-i18n="about.featGenuineDesc">Sourced exclusively from authorized pharmaceutical distributors.</p></div>
+          <div class="feature-card"><div class="feature-icon"><i data-lucide="stethoscope"></i></div><h3 class="feature-title" data-i18n="home.featAdviceTitle">Expert Advice</h3><p class="feature-description" data-i18n="about.featAdviceDesc">Real-time support from licensed pharmacists via live chat.</p></div>
+          <div class="feature-card"><div class="feature-icon"><i data-lucide="tag"></i></div><h3 class="feature-title" data-i18n="home.featPricesTitle">Best Prices</h3><p class="feature-description" data-i18n="about.featPricesDesc">Competitive pricing and promo discounts on essential medicines.</p></div>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-number" id="aboutStatUsers">1000+</div><div class="stat-label" data-i18n="about.statUsers">Happy Customers</div></div>
+          <div class="stat-item"><div class="stat-number" id="aboutStatMedicines">120+</div><div class="stat-label" data-i18n="about.statMedicines">Medicines Available</div></div>
+          <div class="stat-item"><div class="stat-number" id="aboutStatOrders">500+</div><div class="stat-label" data-i18n="about.statOrders">Orders Delivered</div></div>
+          <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label" data-i18n="about.statSupport">Pharmacy Support</div></div>
+        </div>
+      </section>
+
+      <section class="contact-cta">
+        <h2 data-i18n="about.ctaTitle">Have Questions About Your Medicines?</h2>
+        <p data-i18n="about.ctaSubtitle">Reach out to our team or start a live chat with our pharmacist anytime.</p>
+        <a href="/pages/contact.html" class="cta-button" data-i18n="about.contactUs">Contact Us</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 data-i18n="footer.aboutTitle">About MediHome</h3>
+          <p data-i18n="footer.aboutDesc">Your trusted online pharmacy in Bangladesh, providing genuine medicines and healthcare products at your doorstep.</p>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.newsletterTitle">Newsletter</h3>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" data-i18n-placeholder="footer.newsletterPlaceholder" placeholder="Your email address" name="email" required>
+            <button type="submit" class="newsletter-button" data-i18n="footer.subscribe">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.quickLinksTitle">Quick Links</h3>
+          <ul>
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicines">Medicines</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+            <li><a href="/pages/contact.html" data-i18n="footer.contactUs">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p data-i18n="footer.copyright">&copy; 2025 MediHome. All Rights Reserved. | Created by Naimul Islam | Dhaka, Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/about.js"></script>
+</body>
+</html>

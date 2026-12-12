@@ -1,0 +1,201 @@
+/* ==========================================================================
+   MediHome Liquid Glass Primitives
+   Translucent surfaces, backdrop blur, hairline borders, specular highlights
+   ========================================================================== */
+
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-spring),
+              border-color var(--duration-base) var(--ease-smooth),
+              background-color var(--duration-base) var(--ease-smooth);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-spring),
+              border-color var(--duration-base) var(--ease-smooth);
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+
+.glass-nav {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+.glass-modal-panel {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-highlight), 0 28px 64px -18px rgba(15, 23, 42, 0.28);
+}
+
+.glass-dropdown-panel {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+
+.glass-subpanel {
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+/* Primary & Secondary Liquid Glass Buttons */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-submit,
+.btn-back,
+.btn-verify,
+.btn-cancel,
+.form-submit,
+.cta-button,
+.service-button,
+.specialized-button,
+.add-btn,
+.filter-btn,
+.place-order-btn,
+.promo-button,
+.submit-btn,
+.browse-btn,
+.upload-btn,
+.view-all-btn,
+.update-profile-btn,
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: transform var(--duration-fast) var(--ease-spring),
+              background-color var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth),
+              opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-submit:active,
+.form-submit:active,
+.btn-verify:active,
+.add-to-cart:active,
+.buy-now:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled,
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary,
+.btn-submit,
+.form-submit,
+.cta-button,
+.add-btn,
+.apply-filter,
+.place-order-btn,
+.submit-btn,
+.upload-btn,
+.update-profile-btn,
+.back-btn,
+.btn-verify {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--accent-glow);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-submit:hover:not(:disabled),
+.form-submit:hover:not(:disabled),
+.cta-button:hover:not(:disabled),
+.add-btn:hover:not(:disabled),
+.apply-filter:hover:not(:disabled),
+.place-order-btn:hover:not(:disabled),
+.submit-btn:hover:not(:disabled),
+.upload-btn:hover:not(:disabled),
+.update-profile-btn:hover:not(:disabled),
+.back-btn:hover:not(:disabled),
+.btn-verify:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary,
+.service-button,
+.specialized-button,
+.promo-button,
+.browse-btn,
+.view-all-btn {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+}
+
+.btn-secondary:hover:not(:disabled),
+.service-button:hover:not(:disabled),
+.specialized-button:hover:not(:disabled),
+.promo-button:hover:not(:disabled),
+.browse-btn:hover:not(:disabled),
+.view-all-btn:hover:not(:disabled) {
+  background: var(--accent-soft-strong);
+  border-color: var(--accent);
+}
+
+.btn-outline,
+.reset-filter,
+.btn-back,
+.btn-cancel {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  backdrop-filter: var(--glass-blur-sm);
+}
+
+.btn-outline:hover:not(:disabled),
+.reset-filter:hover:not(:disabled),
+.btn-back:hover:not(:disabled),
+.btn-cancel:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="admin.pageTitle">Admin Dashboard - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo2.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <button type="button" class="toggle-sidebar" id="toggleSidebar" aria-label="Toggle sidebar">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-section="dashboard"><i data-lucide="layout-dashboard"></i><span data-i18n="admin.navDashboard">Dashboard</span></a>
+        <a href="#" class="menu-item" data-section="users"><i data-lucide="users"></i><span data-i18n="admin.navUsers">Manage Users</span></a>
+        <a href="#" class="menu-item" data-section="medicines"><i data-lucide="pill"></i><span data-i18n="admin.navMedicines">Manage Medicines</span></a>
+        <a href="#" class="menu-item" data-section="orders"><i data-lucide="shopping-cart"></i><span data-i18n="admin.navOrders">Manage Orders</span></a>
+        <a href="#" class="menu-item" data-section="reports"><i data-lucide="bar-chart"></i><span data-i18n="admin.navReports">Reports</span></a>
+        <a href="#" class="menu-item" data-section="settings"><i data-lucide="settings"></i><span data-i18n="admin.navSettings">Settings</span></a>
+        <a href="/pages/admin_chat.html" id="openAdminChat" class="chat-link"><i data-lucide="message-square"></i><span data-i18n="admin.navAdminChat">Open Admin Chat</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="search-bar">
+          <input type="text" id="adminSearchInput" data-i18n-placeholder="admin.searchPlaceholder" placeholder="Search current table...">
+          <i data-lucide="search"></i>
+        </div>
+        <div class="top-bar-actions">
+          <div class="notification-icon" id="notificationIcon" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge" id="activityBadge">0</span>
+            <div class="notification-dropdown" id="notificationDropdown">
+              <h3 style="font-size:var(--text-sm); margin-bottom:6px;" data-i18n="admin.recentActivity">Recent Activity</h3>
+              <div class="notification-list" id="recentActivityList">
+                <div class="notification-item"><div class="notification-content"><p data-i18n="common.loading">Loading...</p></div></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="admin-profile" id="adminProfile">
+            <img src="/assets/images/admin.jpg" alt="Admin Profile" class="user-profile" id="adminTopAvatar">
+            <div class="admin-dropdown" id="adminDropdown">
+              <a href="#" id="profileBtn"><i data-lucide="user"></i> <span data-i18n="nav.profile">Profile</span></a>
+              <a href="/index.html"><i data-lucide="store"></i> <span data-i18n="nav.storefront">Storefront</span></a>
+              <a href="#" id="logoutBtn"><i data-lucide="log-out"></i> <span data-i18n="nav.logout">Logout</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-messages"></div>
+
+      <!-- Dashboard Section -->
+      <section class="dashboard-section active" id="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon sales"><i data-lucide="wallet"></i></div>
+            <div class="stat-info"><h3 class="stat-number" id="totalSales">৳0.00</h3><p class="stat-label" data-i18n="admin.totalSales">Total Sales</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon users"><i data-lucide="users"></i></div>
+            <div class="stat-info"><h3 class="stat-number" id="totalUsers">0</h3><p class="stat-label" data-i18n="admin.totalUsers">Total Users</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orders"><i data-lucide="shopping-cart"></i></div>
+            <div class="stat-info"><h3 class="stat-number" id="totalOrders">0</h3><p class="stat-label" data-i18n="admin.totalOrders">Total Orders</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon medicines"><i data-lucide="pill"></i></div>
+            <div class="stat-info"><h3 class="stat-number" id="totalMedicines">0</h3><p class="stat-label" data-i18n="admin.totalMedicines">Total Medicines</p></div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 data-i18n="admin.salesOverview">Sales Overview</h3>
+            <div class="chart-container"><canvas id="salesChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 data-i18n="admin.orderStatusTitle">Order Status</h3>
+            <div class="chart-container"><canvas id="orderStatusChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="new-orders-card">
+          <h3>
+            <span data-i18n="admin.newOrdersTitle">New Orders</span>
+            <button type="button" class="refresh-btn" id="refreshOrders" aria-label="Refresh orders"><i data-lucide="refresh-cw"></i></button>
+          </h3>
+          <div class="orders-list" id="newOrdersList">
+            <p data-i18n="admin.loadingNewOrders">Loading new orders...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users Management Section -->
+      <section class="dashboard-section" id="users">
+        <div class="data-card">
+          <h3>
+            <span data-i18n="admin.manageUsersTitle">Manage Users</span>
+            <button type="button" class="add-btn" id="addUserBtn"><i data-lucide="plus"></i> <span data-i18n="admin.addUserBtn">Add User</span></button>
+          </h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.colUser">User</th>
+                  <th data-i18n="admin.colEmail">Email</th>
+                  <th data-i18n="admin.colPhone">Phone</th>
+                  <th data-i18n="admin.colAddress">Address</th>
+                  <th data-i18n="admin.colRegDate">Registration Date</th>
+                  <th data-i18n="admin.colRole">Role</th>
+                  <th data-i18n="admin.colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="usersPagination"></div>
+        </div>
+      </section>
+
+      <!-- Medicines Management Section -->
+      <section class="dashboard-section" id="medicines">
+        <div class="data-card">
+          <h3>
+            <span data-i18n="admin.manageMedicinesTitle">Manage Medicines</span>
+            <button type="button" class="add-btn" id="addMedicineBtn"><i data-lucide="plus"></i> <span data-i18n="admin.addMedicineBtn">Add Medicine</span></button>
+          </h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.colMedicine">Medicine</th>
+                  <th data-i18n="admin.colPrice">Price</th>
+                  <th data-i18n="admin.colStock">Stock</th>
+                  <th data-i18n="admin.colSold">Sold</th>
+                  <th data-i18n="admin.colRating">Rating</th>
+                  <th data-i18n="admin.colCategory">Category</th>
+                  <th data-i18n="admin.colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medicinesTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="medicinesPagination"></div>
+        </div>
+      </section>
+
+      <!-- Orders Management Section -->
+      <section class="dashboard-section" id="orders">
+        <div class="data-card">
+          <h3>
+            <span data-i18n="admin.manageOrdersTitle">Manage Orders</span>
+            <button type="button" class="add-btn" id="addOrderBtn"><i data-lucide="plus"></i> <span data-i18n="admin.addOrderBtn">Add Order</span></button>
+          </h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.colOrderId">Order ID</th>
+                  <th data-i18n="admin.colCustomer">Customer</th>
+                  <th data-i18n="admin.colProduct">Product</th>
+                  <th data-i18n="admin.colQty">Qty</th>
+                  <th data-i18n="admin.colTotal">Total</th>
+                  <th data-i18n="admin.colPayment">Payment</th>
+                  <th data-i18n="admin.colStatus">Status</th>
+                  <th data-i18n="admin.colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="ordersPagination"></div>
+        </div>
+      </section>
+
+      <!-- Reports Section -->
+      <section class="dashboard-section" id="reports">
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 data-i18n="admin.userGrowthTitle">User Growth (Last 12 Months)</h3>
+            <div class="chart-container"><canvas id="userGrowthChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3 data-i18n="admin.topSellingTitle">Top Selling Medicines</h3>
+            <div class="chart-container"><canvas id="topSellingChart"></canvas></div>
+          </div>
+        </div>
+        <div class="data-card">
+          <h3 data-i18n="admin.exportCsvTitle">Export CSV Reports</h3>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary export-report-btn" data-report="sales"><i data-lucide="file-spreadsheet"></i> <span data-i18n="admin.exportSales">Export Sales Report</span></button>
+            <button type="button" class="btn btn-primary export-report-btn" data-report="users"><i data-lucide="file-spreadsheet"></i> <span data-i18n="admin.exportUsers">Export Users Report</span></button>
+            <button type="button" class="btn btn-primary export-report-btn" data-report="medicines"><i data-lucide="file-spreadsheet"></i> <span data-i18n="admin.exportMedicines">Export Medicines Report</span></button>
+            <button type="button" class="btn btn-primary export-report-btn" data-report="orders"><i data-lucide="file-spreadsheet"></i> <span data-i18n="admin.exportOrders">Export Orders Report</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="dashboard-section" id="settings">
+        <div class="data-card">
+          <h3 data-i18n="admin.settingsTitle">General &amp; Payment Settings</h3>
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="siteName" data-i18n="admin.siteName">Site Name</label>
+                <input type="text" id="siteName" name="siteName" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="siteEmail" data-i18n="admin.siteEmail">Site Email</label>
+                <input type="email" id="siteEmail" name="siteEmail" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="sitePhone" data-i18n="admin.sitePhone">Site Phone</label>
+                <input type="text" id="sitePhone" name="sitePhone" class="form-control">
+              </div>
+              <div class="form-group full-width">
+                <label for="siteAddress" data-i18n="admin.siteAddress">Site Address</label>
+                <textarea id="siteAddress" name="siteAddress" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+            <h4 style="margin:18px 0 10px;" data-i18n="admin.paymentMethods">Payment Methods</h4>
+            <div class="form-group checkbox-inline-group"><label><input type="checkbox" id="bkashEnabled"> <span data-i18n="admin.enableBkash">Enable bKash</span></label></div>
+            <div class="form-group checkbox-inline-group"><label><input type="checkbox" id="nagadEnabled"> <span data-i18n="admin.enableNagad">Enable Nagad</span></label></div>
+            <div class="form-group checkbox-inline-group"><label><input type="checkbox" id="rocketEnabled"> <span data-i18n="admin.enableRocket">Enable Rocket</span></label></div>
+            <div class="form-group checkbox-inline-group"><label><input type="checkbox" id="codEnabled"> <span data-i18n="admin.enableCod">Enable Cash on Delivery</span></label></div>
+            <button type="submit" class="btn btn-primary" style="margin-top:8px;" data-i18n="admin.saveAllSettings">Save All Settings</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Admin Profile Modal -->
+  <div class="modal" id="adminProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 data-i18n="admin.adminProfileTitle">Admin Profile</h3>
+        <button type="button" class="modal-close" id="adminProfileModalClose" data-i18n-aria="common.closeModal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="adminProfileForm" enctype="multipart/form-data">
+          <div class="form-group" style="text-align:center;">
+            <img id="adminProfileImagePreview" src="/assets/images/admin.jpg" alt="Admin" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto;">
+            <input type="file" id="adminProfileImage" class="form-control" accept=".png,.jpg,.jpeg,.gif,.webp" style="margin-top:10px;">
+          </div>
+          <div class="form-group"><label for="adminName" data-i18n="admin.nameLabel">Name</label><input type="text" id="adminName" class="form-control" required></div>
+          <div class="form-group"><label for="adminEmail" data-i18n="admin.colEmail">Email</label><input type="email" id="adminEmail" class="form-control" required></div>
+          <div class="form-group"><label for="adminPhone" data-i18n="admin.colPhone">Phone</label><input type="text" id="adminPhone" class="form-control"></div>
+          <div class="form-group"><label for="adminBio" data-i18n="admin.bioLabel">Bio</label><textarea id="adminBio" class="form-control" rows="2"></textarea></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="adminProfileModalCancel" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" form="adminProfileForm" class="btn btn-primary" id="saveAdminProfileBtn" data-i18n="common.saveChanges">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Add/Edit Modal -->
+  <div class="modal" id="userModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="userModalTitle" data-i18n="admin.addUserTitle">Add User</h3>
+        <button type="button" class="modal-close" id="userModalClose" data-i18n-aria="common.closeModal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="userForm" enctype="multipart/form-data">
+          <input type="hidden" id="editUserId">
+          <div class="form-group" style="text-align:center;">
+            <img id="userImagePreview" src="/assets/images/defaultUser.png" alt="User" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto;">
+            <input type="file" id="userImage" class="form-control" accept=".png,.jpg,.jpeg,.gif,.webp" style="margin-top:10px;">
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="userName" data-i18n="admin.nameLabel">Name</label><input type="text" id="userName" class="form-control" required></div>
+            <div class="form-group"><label for="userEmail" data-i18n="admin.colEmail">Email</label><input type="email" id="userEmail" class="form-control" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="userPhone" data-i18n="admin.colPhone">Phone</label><input type="text" id="userPhone" class="form-control"></div>
+            <div class="form-group"><label for="userRole" data-i18n="admin.colRole">Role</label>
+              <select id="userRole" class="form-control"><option value="customer" data-i18n="admin.roleCustomer">Customer</option><option value="admin" data-i18n="admin.roleAdmin">Admin</option></select>
+            </div>
+          </div>
+          <div class="form-group" id="userPasswordGroup"><label for="userPassword" data-i18n="admin.passwordLabel">Password</label><input type="password" id="userPassword" class="form-control" minlength="4"></div>
+          <div class="form-group"><label for="userAddress" data-i18n="admin.colAddress">Address</label><input type="text" id="userAddress" class="form-control"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="userModalCancel" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" form="userForm" class="btn btn-primary" id="saveUserBtn" data-i18n="common.save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medicine Add/Edit Modal -->
+  <div class="modal" id="medicineModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="medicineModalTitle" data-i18n="admin.addMedicineTitle">Add Medicine</h3>
+        <button type="button" class="modal-close" id="medicineModalClose" data-i18n-aria="common.closeModal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="medicineForm" enctype="multipart/form-data">
+          <input type="hidden" id="editMedicineId">
+          <div class="form-group" style="text-align:center;">
+            <img id="medicineImagePreview" src="/assets/images/defaultMed.png" alt="Medicine" style="width:80px;height:80px;border-radius:10px;object-fit:cover;margin:0 auto;">
+            <input type="file" id="medicineImage" class="form-control" accept=".png,.jpg,.jpeg,.gif,.webp" style="margin-top:10px;">
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="medicineName" data-i18n="admin.medicineNameLabel">Medicine Name</label><input type="text" id="medicineName" class="form-control" required></div>
+            <div class="form-group"><label for="medicinePrice" data-i18n="admin.priceLabel">Price (৳)</label><input type="number" id="medicinePrice" class="form-control" step="0.01" min="0" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="medicineStock" data-i18n="admin.stockQtyLabel">Stock Quantity</label><input type="number" id="medicineStock" class="form-control" min="0" required></div>
+            <div class="form-group"><label for="medicineRating" data-i18n="admin.colRating">Rating</label><input type="number" id="medicineRating" class="form-control" step="0.1" min="0" max="5" required></div>
+          </div>
+          <div class="form-group">
+            <label for="medicineCategory" data-i18n="admin.colCategory">Category</label>
+            <select id="medicineCategory" class="form-control">
+              <option value="General" data-i18n="categories.General">General</option>
+              <option value="Pain Relief" data-i18n="categories.Pain Relief">Pain Relief</option>
+              <option value="Vitamins" data-i18n="categories.Vitamins">Vitamins</option>
+              <option value="Cough & Cold" data-i18n="categories.Cough & Cold">Cough &amp; Cold</option>
+              <option value="Diabetes Care" data-i18n="categories.Diabetes Care">Diabetes Care</option>
+              <option value="Baby Care" data-i18n="categories.Baby Care">Baby Care</option>
+              <option value="First Aid" data-i18n="categories.First Aid">First Aid</option>
+              <option value="Heart Care" data-i18n="categories.Heart Care">Heart Care</option>
+              <option value="Digestive Health" data-i18n="categories.Digestive Health">Digestive Health</option>
+              <option value="Skin Care" data-i18n="categories.Skin Care">Skin Care</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="medicineDetails" data-i18n="admin.detailsLabel">Details</label><textarea id="medicineDetails" class="form-control" rows="3"></textarea></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="medicineModalCancel" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" form="medicineForm" class="btn btn-primary" id="saveMedicineBtn" data-i18n="common.save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Add/Edit Modal -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="orderModalTitle" data-i18n="admin.addOrderTitle">Add Order</h3>
+        <button type="button" class="modal-close" id="orderModalClose" data-i18n-aria="common.closeModal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="orderForm">
+          <input type="hidden" id="editOrderId">
+          <div class="form-row">
+            <div class="form-group"><label for="orderCustomer" data-i18n="admin.customerNameLabel">Customer Name</label><input type="text" id="orderCustomer" class="form-control" required></div>
+            <div class="form-group"><label for="orderEmail" data-i18n="admin.colEmail">Email</label><input type="email" id="orderEmail" class="form-control" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="orderPhone" data-i18n="admin.colPhone">Phone</label><input type="text" id="orderPhone" class="form-control" required></div>
+            <div class="form-group"><label for="orderProduct" data-i18n="admin.colProduct">Product</label><input type="text" id="orderProduct" class="form-control" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="orderQuantity" data-i18n="admin.quantityLabel">Quantity</label><input type="number" id="orderQuantity" class="form-control" min="1" required></div>
+            <div class="form-group"><label for="orderPrice" data-i18n="admin.priceLabel">Price (৳)</label><input type="number" id="orderPrice" class="form-control" step="0.01" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="orderPayment" data-i18n="admin.paymentMethods">Payment Method</label>
+              <select id="orderPayment" class="form-control" required>
+                <option value="cod" data-i18n="payment.cod">Cash on Delivery</option>
+                <option value="bkash" data-i18n="payment.bkash">bKash</option>
+                <option value="nagad" data-i18n="payment.nagad">Nagad</option>
+                <option value="rocket" data-i18n="payment.rocket">Rocket</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="orderStatus" data-i18n="admin.colStatus">Status</label>
+              <select id="orderStatus" class="form-control" required>
+                <option value="Pending" data-i18n="status.Pending">Pending</option>
+                <option value="Processing" data-i18n="status.Processing">Processing</option>
+                <option value="Shipped" data-i18n="status.Shipped">Shipped</option>
+                <option value="Delivered" data-i18n="status.Delivered">Delivered</option>
+                <option value="Cancelled" data-i18n="status.Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label for="orderAddress" data-i18n="admin.colAddress">Address</label><textarea id="orderAddress" class="form-control" rows="2"></textarea></div>
+          <div class="form-group"><label for="orderInstructions" data-i18n="admin.instructionsLabel">Special Instructions</label><textarea id="orderInstructions" class="form-control" rows="2"></textarea></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="orderModalCancel" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" form="orderForm" class="btn btn-primary" id="saveOrderBtn" data-i18n="common.save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal View Details Modal -->
+  <div class="modal" id="detailViewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="detailViewTitle" data-i18n="admin.detailsModalTitle">Details</h3>
+        <button type="button" class="modal-close" id="detailViewClose" data-i18n-aria="common.closeModal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="detailViewBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="detailViewOkBtn" data-i18n="common.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

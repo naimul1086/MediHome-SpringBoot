@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="dashboard.pageTitle">Customer Dashboard - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu"></div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="dashboard-container">
+        <aside class="sidebar">
+          <div class="user-profile-card">
+            <img src="/assets/images/defaultUser.png" alt="User Avatar" class="profile-avatar" id="sidebarAvatar" style="width:80px;height:80px;border-radius:50%;object-fit:cover;">
+            <h3 class="profile-name" id="sidebarUserName" data-i18n="common.loading">Loading...</h3>
+            <p class="profile-email" id="sidebarUserEmail">-</p>
+            <button type="button" class="update-profile-btn" id="updateProfileBtn"><i data-lucide="edit"></i> <span data-i18n="dashboard.updateProfile">Update Profile</span></button>
+          </div>
+
+          <div class="sidebar-menu">
+            <button type="button" class="menu-item active" data-tab="overview"><i data-lucide="home"></i> <span data-i18n="dashboard.menuOverview">Dashboard Overview</span></button>
+            <button type="button" class="menu-item" data-tab="orders"><i data-lucide="shopping-bag"></i> <span data-i18n="dashboard.menuOrders">All Orders</span></button>
+            <button type="button" class="menu-item" data-tab="prescription"><i data-lucide="file-up"></i> <span data-i18n="dashboard.menuPrescription">Upload Prescription</span></button>
+            <button type="button" class="menu-item" data-tab="invoices"><i data-lucide="file-text"></i> <span data-i18n="dashboard.menuInvoices">View Invoices</span></button>
+            <button type="button" class="menu-item" data-tab="tracking"><i data-lucide="truck"></i> <span data-i18n="dashboard.menuTracking">Order Tracking</span></button>
+            <button type="button" class="menu-item" data-tab="addresses"><i data-lucide="map-pin"></i> <span data-i18n="dashboard.menuAddresses">Saved Addresses</span></button>
+            <button type="button" class="menu-item" data-tab="wishlist"><i data-lucide="heart"></i> <span data-i18n="dashboard.menuWishlist">Wishlist</span></button>
+            <button type="button" class="menu-item" data-tab="support"><i data-lucide="headset"></i> <span data-i18n="dashboard.menuSupport">Customer Support</span></button>
+            <button type="button" class="menu-item" data-tab="settings"><i data-lucide="settings"></i> <span data-i18n="dashboard.menuSettings">Account Settings</span></button>
+          </div>
+        </aside>
+
+        <div class="main-content-panel">
+          <div class="dashboard-header">
+            <div class="welcome-banner">
+              <h1 class="welcome-title" id="welcomeTitle" data-i18n="dashboard.welcomeDefault">Welcome back!</h1>
+              <p class="welcome-subtitle" data-i18n="dashboard.welcomeSubtitle">Here&rsquo;s what&rsquo;s happening with your MediHome account today.</p>
+            </div>
+          </div>
+
+          <!-- Overview Tab -->
+          <div class="tab-content active" id="overview">
+            <div class="stats-grid" style="margin-bottom:28px;">
+              <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="shopping-bag"></i></div>
+                <div class="stat-number" id="dashTotalOrders">0</div>
+                <div class="stat-label" data-i18n="dashboard.statTotalOrders">Total Orders</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="file-up"></i></div>
+                <div class="stat-number" id="dashTotalRx">0</div>
+                <div class="stat-label" data-i18n="dashboard.statPrescriptions">Prescriptions</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="heart"></i></div>
+                <div class="stat-number" id="dashWishlistCount">0</div>
+                <div class="stat-label" data-i18n="dashboard.statWishlist">Wishlist Items</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="wallet"></i></div>
+                <div class="stat-number" id="dashTotalSpent">৳0.00</div>
+                <div class="stat-label" data-i18n="dashboard.statTotalSpent">Total Spent</div>
+              </div>
+            </div>
+
+            <h3 class="section-title" data-i18n="dashboard.quickActions">Quick Actions</h3>
+            <div class="quick-actions">
+              <a href="/pages/medicines.html" class="action-card">
+                <div class="action-icon"><i data-lucide="plus-circle"></i></div>
+                <div class="action-name" data-i18n="dashboard.actionNewOrder">New Order</div>
+              </a>
+              <button type="button" class="action-card" data-action="upload-rx">
+                <div class="action-icon"><i data-lucide="file-up"></i></div>
+                <div class="action-name" data-i18n="dashboard.actionUploadRx">Upload Prescription</div>
+              </button>
+              <button type="button" class="action-card" id="reorderLatestBtn">
+                <div class="action-icon"><i data-lucide="rotate-ccw"></i></div>
+                <div class="action-name" data-i18n="dashboard.actionReorder">Reorder</div>
+              </button>
+              <a href="/pages/contact.html" class="action-card">
+                <div class="action-icon"><i data-lucide="headset"></i></div>
+                <div class="action-name" data-i18n="dashboard.actionSupport">Support</div>
+              </a>
+              <a href="/pages/review.html" class="action-card">
+                <div class="action-icon"><i data-lucide="star"></i></div>
+                <div class="action-name" data-i18n="dashboard.actionReview">Give Review</div>
+              </a>
+            </div>
+
+            <h3 class="section-title" data-i18n="dashboard.recentOrders">Recent Orders</h3>
+            <div class="table-container glass-card">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="dashboard.colOrderId">Order ID</th>
+                    <th data-i18n="dashboard.colDate">Date</th>
+                    <th data-i18n="dashboard.colTotal">Total</th>
+                    <th data-i18n="dashboard.colStatus">Status</th>
+                    <th data-i18n="dashboard.colActions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                  <tr><td colspan="5" data-i18n="dashboard.loadingRecent">Loading recent orders...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="view-all-btn" id="viewAllOrdersBtn" data-i18n="dashboard.viewAllOrders">View All Orders</button>
+          </div>
+
+          <!-- All Orders Tab -->
+          <div class="tab-content" id="orders">
+            <h2 class="section-title" data-i18n="dashboard.allOrdersTitle">All Orders</h2>
+            <div class="table-container glass-card">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="dashboard.colOrderId">Order ID</th>
+                    <th data-i18n="dashboard.colDate">Date</th>
+                    <th data-i18n="dashboard.colItems">Items</th>
+                    <th data-i18n="dashboard.colTotal">Total</th>
+                    <th data-i18n="dashboard.colStatus">Status</th>
+                    <th data-i18n="dashboard.colActions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="allOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Prescription Tab -->
+          <div class="tab-content" id="prescription">
+            <h2 class="section-title" data-i18n="dashboard.uploadRxTitle">Upload Prescription</h2>
+            <div class="upload-container" id="uploadContainer">
+              <div class="action-icon"><i data-lucide="upload-cloud"></i></div>
+              <p data-i18n="dashboard.dropzoneHint">Click &ldquo;Choose File&rdquo; or drag and drop your prescription (PNG, JPG, PDF)</p>
+              <button type="button" class="upload-btn" id="uploadBtn" data-i18n="dashboard.chooseFile">Choose File</button>
+              <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.gif,.pdf" hidden>
+            </div>
+
+            <form id="prescriptionForm" class="glass-subcard" style="display:none; margin-top:20px;" enctype="multipart/form-data">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="patientName" data-i18n="dashboard.patientName">Patient Name</label>
+                  <input type="text" id="patientName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="patientAge" data-i18n="dashboard.patientAge">Patient Age</label>
+                  <input type="number" id="patientAge" class="form-control" min="0" max="150">
+                </div>
+                <div class="form-group">
+                  <label for="patientPhone" data-i18n="dashboard.phone">Phone</label>
+                  <input type="tel" id="patientPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="patientEmail" data-i18n="dashboard.email">Email</label>
+                  <input type="email" id="patientEmail" class="form-control" required>
+                </div>
+                <div class="form-group full-width">
+                  <label for="patientAddress" data-i18n="dashboard.address">Address</label>
+                  <input type="text" id="patientAddress" class="form-control" required>
+                </div>
+                <div class="form-group full-width">
+                  <label for="specialInstructions" data-i18n="dashboard.specialInstructions">Special Instructions</label>
+                  <textarea id="specialInstructions" class="form-control" rows="2"></textarea>
+                </div>
+              </div>
+              <p id="selectedRxFileName" style="margin:8px 0; font-weight:600;"></p>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary" id="saveRxBtn" data-i18n="dashboard.actionUploadRx">Upload Prescription</button>
+                <button type="button" class="btn btn-outline" id="cancelPrescriptionBtn" data-i18n="common.cancel">Cancel</button>
+              </div>
+            </form>
+
+            <h3 class="section-title" style="margin-top:28px;" data-i18n="dashboard.uploadedRxTitle">Uploaded Prescriptions</h3>
+            <div class="uploaded-files" id="uploadedFiles"></div>
+          </div>
+
+          <!-- Invoices Tab -->
+          <div class="tab-content" id="invoices">
+            <h2 class="section-title" data-i18n="dashboard.invoicesTitle">Your Invoices</h2>
+            <div class="table-container glass-card">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="dashboard.colInvoiceNum">Invoice #</th>
+                    <th data-i18n="dashboard.colOrderDate">Order Date</th>
+                    <th data-i18n="dashboard.colProduct">Product</th>
+                    <th data-i18n="dashboard.colAmount">Amount</th>
+                    <th data-i18n="dashboard.colAction">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Order Tracking Tab -->
+          <div class="tab-content" id="tracking">
+            <h2 class="section-title" data-i18n="dashboard.trackTitle">Track Your Order</h2>
+            <div style="display:flex; gap:10px; margin-bottom:20px;">
+              <input type="text" class="tracking-input form-control" id="trackingInput" data-i18n-placeholder="dashboard.trackPlaceholder" placeholder="Enter Order ID (e.g., 1 or ORD-1)">
+              <button type="button" class="tracking-btn btn btn-primary" id="trackingBtn" data-i18n="dashboard.trackBtn">Track</button>
+            </div>
+            <div class="tracking-result" id="trackingResult">
+              <p data-i18n="dashboard.trackHint">Enter an Order ID above to view live delivery progress.</p>
+            </div>
+          </div>
+
+          <!-- Addresses Tab -->
+          <div class="tab-content" id="addresses">
+            <h2 class="section-title" data-i18n="dashboard.addressesTitle">Saved Delivery Address</h2>
+            <div class="glass-subcard" id="savedAddressCard">
+              <p data-i18n="dashboard.loadingAddress">Loading saved address...</p>
+            </div>
+          </div>
+
+          <!-- Wishlist Tab -->
+          <div class="tab-content" id="wishlist">
+            <h2 class="section-title" data-i18n="dashboard.wishlistTitle">Recently Ordered / Saved Medicines</h2>
+            <div id="wishlistGrid" class="wishlist-grid"></div>
+          </div>
+
+          <!-- Support Tab -->
+          <div class="tab-content" id="support">
+            <h2 class="section-title" data-i18n="dashboard.supportTitle">Customer Support</h2>
+            <div class="glass-subcard">
+              <p style="margin-bottom:16px;" data-i18n="dashboard.supportDesc">Need assistance with an order, prescription, or medicine inquiry? Connect with our pharmacists in real time or send us a support message.</p>
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="/pages/customer.html" class="btn btn-primary"><i data-lucide="message-square"></i> <span data-i18n="dashboard.openLiveChat">Open Live Chat</span></a>
+                <a href="/pages/contact.html" class="btn btn-outline"><i data-lucide="mail"></i> <span data-i18n="dashboard.contactFaq">Contact Form &amp; FAQ</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Tab -->
+          <div class="tab-content" id="settings">
+            <h2 class="section-title" data-i18n="dashboard.settingsTitle">Account Settings</h2>
+            <form id="changePasswordForm" class="glass-subcard" style="max-width:480px;">
+              <div class="form-group">
+                <label for="currentPassword" data-i18n="dashboard.currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="newPassword" data-i18n="dashboard.newPassword">New Password</label>
+                <input type="password" id="newPassword" class="form-control" minlength="4" required>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword" data-i18n="dashboard.confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-primary" id="changePwdBtn" data-i18n="dashboard.changePasswordBtn">Change Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Update Profile Modal -->
+  <div class="modal" id="updateProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 data-i18n="dashboard.updateProfileTitle">Update Profile</h2>
+        <button type="button" class="modal-close" id="updateProfileModalClose" data-i18n-aria="common.closeModal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="updateProfileForm" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="profileName" data-i18n="dashboard.fullName">Full Name</label>
+          <input type="text" id="profileName" name="profileName" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="profileEmail" data-i18n="dashboard.email">Email</label>
+          <input type="email" id="profileEmail" name="profileEmail" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="profilePhone" data-i18n="dashboard.phone">Phone</label>
+          <input type="tel" id="profilePhone" name="profilePhone" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="profileAddress" data-i18n="dashboard.address">Address</label>
+          <input type="text" id="profileAddress" name="profileAddress" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="profileImage" data-i18n="dashboard.profileImage">Profile Image (optional)</label>
+          <input type="file" id="profileImage" name="profileImage" class="form-control" accept=".png,.jpg,.jpeg,.gif,.webp">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelUpdateProfileBtn" data-i18n="common.cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveProfileBtn" data-i18n="common.saveChanges">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

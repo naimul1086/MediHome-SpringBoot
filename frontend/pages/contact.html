@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="contact.pageTitle">Contact Us - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu"></div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-section">
+        <h1 class="hero-title" data-i18n="contact.heroTitle">Contact Us</h1>
+        <p class="hero-subtitle" data-i18n="contact.heroSubtitle">Have questions or need pharmacy assistance? Reach out via message or start a live chat with our team.</p>
+      </section>
+
+      <section class="contact-form-section">
+        <div class="form-container">
+          <h2 class="section-title" data-i18n="contact.formTitle">Send Us a Message</h2>
+          <form id="contactForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name" class="form-label" data-i18n="contact.yourName">Your Name</label>
+                <input type="text" id="name" name="name" class="form-input" data-i18n-placeholder="contact.namePlaceholder" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label" data-i18n="contact.email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-input" data-i18n-placeholder="contact.emailPlaceholder" placeholder="Enter your email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label" data-i18n="contact.phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-input" data-i18n-placeholder="contact.phonePlaceholder" placeholder="Enter your phone number">
+              </div>
+              <div class="form-group">
+                <label for="subject" class="form-label" data-i18n="contact.subject">Subject</label>
+                <select id="subject" name="subject" class="form-select" required>
+                  <option value="" data-i18n="contact.subjectSelect">Select a subject</option>
+                  <option value="general" data-i18n="contact.subjectGeneral">General Inquiry</option>
+                  <option value="order" data-i18n="contact.subjectOrder">Order Status</option>
+                  <option value="product" data-i18n="contact.subjectProduct">Product Information</option>
+                  <option value="complaint" data-i18n="contact.subjectComplaint">Complaint</option>
+                  <option value="feedback" data-i18n="contact.subjectFeedback">Feedback</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="message" class="form-label" data-i18n="contact.message">Message</label>
+                <textarea id="message" name="message" class="form-textarea" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Enter your message" required></textarea>
+              </div>
+              <div class="form-group full-width">
+                <div class="checkbox-group">
+                  <input type="checkbox" id="newsletter" name="newsletter" class="checkbox-input">
+                  <label for="newsletter" class="form-label" data-i18n="contact.newsletterOptIn">Subscribe to our newsletter for updates and offers</label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <button type="submit" class="form-submit" id="contactSubmitBtn" data-i18n="contact.sendBtn">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="office-section">
+        <h2 class="section-title" data-i18n="contact.officeSection">Visit Our Office</h2>
+        <div class="office-container">
+          <div class="office-details">
+            <h3 class="office-title" data-i18n="contact.officeTitle">MediHome Head Office</h3>
+            <div class="office-info">
+              <div class="office-info-item">
+                <i data-lucide="map-pin" class="office-info-icon"></i>
+                <div class="office-info-text" style="white-space: pre-line;" data-i18n="contact.officeAddress">Ashkona, Dakshinkhan
+Dhaka-1230, Bangladesh</div>
+              </div>
+              <div class="office-info-item">
+                <i data-lucide="phone" class="office-info-icon"></i>
+                <div class="office-info-text">+880 1721260023<br>+880 1410485621</div>
+              </div>
+              <div class="office-info-item">
+                <i data-lucide="mail" class="office-info-icon"></i>
+                <div class="office-info-text">support@medihome.com<br>medihome10082025@gmail.com</div>
+              </div>
+            </div>
+            <div class="office-hours">
+              <h4 class="hours-title" data-i18n="contact.officeHoursTitle">Office Hours</h4>
+              <table class="hours-table">
+                <tr><td data-i18n="contact.monFri">Monday - Friday</td><td data-i18n="contact.monFriHours">9:00 AM - 6:00 PM</td></tr>
+                <tr><td data-i18n="contact.saturday">Saturday</td><td data-i18n="contact.saturdayHours">10:00 AM - 4:00 PM</td></tr>
+                <tr><td data-i18n="contact.sunday">Sunday</td><td data-i18n="contact.closed">Closed</td></tr>
+                <tr><td data-i18n="contact.emergencyLabel">Emergency Support</td><td class="hours-highlight" data-i18n="contact.available247">24/7 Available</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section">
+        <h2 class="section-title" data-i18n="contact.faqTitle">Frequently Asked Questions</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="contact.faq1Q">How do I upload a prescription?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content" data-i18n="contact.faq1A">Log in to your account and open the Dashboard or Upload Prescription page. Choose or drop your JPG, PNG, or PDF prescription file and submit.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="contact.faq2Q">What are the delivery charges?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content" data-i18n="contact.faq2A">Within Dhaka, standard delivery is ৳70, express is ৳100, and same-day is ৳150. Outside Dhaka, standard delivery is ৳120 and express is ৳150.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="contact.faq3Q">How long does delivery take?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content" data-i18n="contact.faq3A">Standard delivery within Dhaka city takes 24-48 hours, express takes 12-24 hours, and nationwide delivery takes 2-3 business days.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Live Chat Floating Button & Window -->
+  <button type="button" id="liveChatBtn"><i data-lucide="message-square"></i> <span data-i18n="contact.liveChatBtn">Live Chat</span></button>
+  <div id="chatWindow">
+    <div id="chatHeader">
+      <span data-i18n="contact.liveChatHeader">Live Chat with MediHome</span>
+      <button type="button" id="closeChat" class="chat-close-btn" data-i18n-aria="contact.closeChatAria" aria-label="Close chat"><i data-lucide="x"></i></button>
+    </div>
+    <div id="chatMessages"></div>
+    <div id="chatInputContainer">
+      <input type="text" id="messageInput" data-i18n-placeholder="contact.chatPlaceholder" placeholder="Type your message...">
+      <button type="button" id="sendBtn" data-i18n="common.send">Send</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>

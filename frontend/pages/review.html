@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="review.pageTitle">Submit Review - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="review-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:20px;">
+        <h2 style="margin:0;" data-i18n="review.heading">Submit Review</h2>
+        <div class="auth-top-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+      </div>
+      <div id="reviewAlerts"></div>
+
+      <form id="reviewForm">
+        <div class="form-group">
+          <label for="medicineSelect" data-i18n="review.selectMedicine">Select Medicine</label>
+          <select id="medicineSelect" name="medicineId" class="form-select" required>
+            <option value="" data-i18n="review.loadingMedicines">Loading medicines...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="review.rating">Rating</label>
+          <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5" required>
+            <label for="star5"><i data-lucide="star-filled"></i></label>
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4"><i data-lucide="star-filled"></i></label>
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3"><i data-lucide="star-filled"></i></label>
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2"><i data-lucide="star-filled"></i></label>
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1"><i data-lucide="star-filled"></i></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewText" data-i18n="review.yourReview">Your Review</label>
+          <textarea id="reviewText" name="reviewText" class="form-textarea" rows="4" required data-i18n-placeholder="review.reviewPlaceholder" placeholder="Share your experience with this medicine"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary" id="submitReviewBtn" data-i18n="review.submitBtn">Submit Review</button>
+          <a href="/pages/dashboard.html" class="btn btn-outline" data-i18n="common.cancel">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/review.js"></script>
+</body>
+</html>

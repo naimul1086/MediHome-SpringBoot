@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="verify.pageTitle">Verify Email - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="verify-card">
+      <div class="auth-top-row">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <div class="auth-top-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="verifyAlerts"></div>
+
+      <h2 class="popup-title" id="verifyGreeting">Hello User</h2>
+      <p class="popup-subtitle" id="verifySubtitle" data-i18n="verify.subtitle">A verification code has been sent to your email. Please enter the 6-digit code below to confirm your account.</p>
+
+      <div class="preview-code-banner" id="devCodeBanner" style="display: none;">
+        <div class="preview-code-header">
+          <i data-lucide="shield-check"></i>
+          <span data-i18n="verify.previewBannerTitle">Preview Mode Verification Code</span>
+        </div>
+        <p style="font-size: var(--text-xs); color: var(--text-secondary); margin: 0;" data-i18n="verify.previewBannerDesc">
+          Email sending is disabled in this preview environment. Enter or auto-fill this code:
+        </p>
+        <div class="preview-code-body">
+          <code class="preview-code-chip" id="devCodeValue">000000</code>
+          <button type="button" class="btn btn-secondary" id="fillDevCodeBtn" style="min-height:36px; padding:6px 14px;" data-i18n="verify.fillCodeBtn">Fill Code</button>
+        </div>
+      </div>
+
+      <form id="verifyForm">
+        <div class="form-group">
+          <label for="verifyEmail" class="form-label" data-i18n="verify.email">Email</label>
+          <input type="email" id="verifyEmail" name="email" class="form-control" required data-i18n-placeholder="verify.emailPlaceholder" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="verifyCode" class="form-label" data-i18n="verify.code">Verification Code</label>
+          <input type="text" id="verifyCode" name="code" placeholder="000000" class="form-control code-input" required maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+        </div>
+        <button type="submit" class="btn-verify" style="width:100%;" id="verifyBtn" data-i18n="verify.verifyBtn">Verify Email</button>
+      </form>
+
+      <div class="resend-verify-row">
+        <div>
+          <span data-i18n="verify.resendPrompt">Didn't receive a code?</span>
+          <button type="button" class="verify-link-btn" id="resendVerifyBtn" data-i18n="verify.resendBtn">Resend Code</button>
+        </div>
+        <a href="/pages/login.html" class="verify-link-btn" data-i18n="verify.backToLogin">Already verified? Login</a>
+      </div>
+
+      <p class="footer-text">&copy; <span id="currentYear">2026</span> <span data-i18n="app.name">MediHome</span>.</p>
+    </div>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/verify.js"></script>
+</body>
+</html>

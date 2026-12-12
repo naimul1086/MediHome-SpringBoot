@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="home.pageTitle">MediHome - Your Trusted Healthcare Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" class="active" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu">
+              <a href="/pages/login.html" data-i18n="nav.login">Login</a>
+              <a href="/pages/signup.html" data-i18n="nav.signup">Signup</a>
+            </div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-kicker">
+              <i data-lucide="shield-check"></i>
+              <span data-i18n="home.heroKicker">Licensed Digital Pharmacy · Dhaka &amp; Nationwide</span>
+            </div>
+            <h1 data-i18n="home.heroTitle">Your Trusted Healthcare Partner</h1>
+            <p data-i18n="home.heroSubtitle">Find genuine medicines, upload prescriptions securely, and connect with licensed pharmacists with fast doorstep delivery.</p>
+            <div class="hero-cta-group">
+              <a href="/pages/medicines.html" class="btn btn-primary">
+                <i data-lucide="pill"></i>
+                <span data-i18n="home.shopNow">Shop Now</span>
+              </a>
+              <a href="/pages/upload-prescription.html" class="btn btn-outline">
+                <i data-lucide="file-up"></i>
+                <span data-i18n="home.uploadPrescription">Upload Prescription</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <a href="/pages/medicines.html?category=Pain%20Relief" class="hero-showcase-card glass-card-interactive">
+              <img src="/assets/images/napa.webp" alt="Pain Relief Essentials">
+              <strong data-i18n="home.painFeverTitle">Pain &amp; Fever Care</strong>
+              <span data-i18n="home.browseEssentials">Browse Essentials</span>
+            </a>
+            <a href="/pages/medicines.html?category=Vitamins" class="hero-showcase-card glass-card-interactive">
+              <img src="/assets/images/cevit.jpeg" alt="Vitamins & Immunity">
+              <strong data-i18n="home.vitaminsTitle">Vitamins &amp; Immunity</strong>
+              <span data-i18n="home.dailyWellness">Daily Wellness</span>
+            </a>
+            <a href="/pages/contact.html?chat=1" class="hero-showcase-wide glass-card-interactive">
+              <div>
+                <strong data-i18n="home.pharmacistSupportTitle">24/7 Pharmacist Support</strong>
+                <p data-i18n="home.pharmacistSupportDesc">Need dosage guidance or prescription help? Chat live anytime.</p>
+              </div>
+              <span class="btn btn-secondary">
+                <i data-lucide="message-square"></i>
+                <span data-i18n="home.liveChat">Live Chat</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-container">
+          <div class="stat-item glass-card-interactive">
+            <div class="stat-icon"><i data-lucide="users"></i></div>
+            <div class="stat-number" id="statUsers">0+</div>
+            <div class="stat-label" data-i18n="home.statCustomers">Happy Customers</div>
+          </div>
+          <div class="stat-item glass-card-interactive">
+            <div class="stat-icon"><i data-lucide="pill"></i></div>
+            <div class="stat-number" id="statMedicines">0+</div>
+            <div class="stat-label" data-i18n="home.statProducts">Products Available</div>
+          </div>
+          <div class="stat-item glass-card-interactive">
+            <div class="stat-icon"><i data-lucide="shopping-bag"></i></div>
+            <div class="stat-number" id="statOrders">0+</div>
+            <div class="stat-label" data-i18n="home.statOrders">Total Orders</div>
+          </div>
+          <div class="stat-item glass-card-interactive">
+            <div class="stat-icon"><i data-lucide="file-up"></i></div>
+            <div class="stat-number" id="statPrescriptions">0+</div>
+            <div class="stat-label" data-i18n="home.statPrescriptions">Prescriptions Uploaded</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="medicine">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title" data-i18n="home.topSelling">Top Selling Products</h2>
+          <a href="/pages/medicines.html" class="btn btn-outline">
+            <span data-i18n="home.viewAll">View All</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="products-container" id="topProductsContainer">
+          <p class="glass-subcard" data-i18n="home.loadingProducts">Loading products...</p>
+        </div>
+        <div class="view-more">
+          <a href="/pages/medicines.html"><span data-i18n="home.viewMoreProducts">View More Products</span> <i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-choose-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="home.whyChooseTitle">Why Choose Us</h2>
+        <div class="features-container">
+          <div class="feature-card glass-card-interactive">
+            <div class="feature-icon"><i data-lucide="truck"></i></div>
+            <h3 class="feature-title" data-i18n="home.featFastTitle">Fast Delivery</h3>
+            <p class="feature-description" data-i18n="home.featFastDesc">Get your medicines delivered to your doorstep within 24 hours across Dhaka.</p>
+          </div>
+          <div class="feature-card glass-card-interactive">
+            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+            <h3 class="feature-title" data-i18n="home.featGenuineTitle">100% Genuine</h3>
+            <p class="feature-description" data-i18n="home.featGenuineDesc">All products are sourced directly from manufacturers and authorized distributors.</p>
+          </div>
+          <div class="feature-card glass-card-interactive">
+            <div class="feature-icon"><i data-lucide="stethoscope"></i></div>
+            <h3 class="feature-title" data-i18n="home.featAdviceTitle">Expert Advice</h3>
+            <p class="feature-description" data-i18n="home.featAdviceDesc">Our team of licensed pharmacists are available to provide reliable guidance.</p>
+          </div>
+          <div class="feature-card glass-card-interactive">
+            <div class="feature-icon"><i data-lucide="tag"></i></div>
+            <h3 class="feature-title" data-i18n="home.featPricesTitle">Best Prices</h3>
+            <p class="feature-description" data-i18n="home.featPricesDesc">Transparent pricing and regular promo discounts on essential healthcare items.</p>
+          </div>
+          <div class="feature-card glass-card-interactive">
+            <div class="feature-icon"><i data-lucide="lock"></i></div>
+            <h3 class="feature-title" data-i18n="home.featPaymentTitle">Secure Payment</h3>
+            <p class="feature-description" data-i18n="home.featPaymentDesc">Pay safely via Cash on Delivery, bKash, Nagad, or Rocket checkout options.</p>
+          </div>
+          <div class="feature-card glass-card-interactive">
+            <div class="feature-icon"><i data-lucide="rotate-ccw"></i></div>
+            <h3 class="feature-title" data-i18n="home.featReturnsTitle">Easy Returns</h3>
+            <p class="feature-description" data-i18n="home.featReturnsDesc">Eligible sealed items can be returned within 7 days for a full refund.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="home.reviewsTitle">Customer Reviews</h2>
+        <div class="reviews-container" id="reviewsContainer">
+          <p class="glass-subcard" data-i18n="home.loadingReviews">Loading customer reviews...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 data-i18n="footer.aboutTitle">About MediHome</h3>
+          <p data-i18n="footer.aboutDesc">Your trusted online pharmacy in Bangladesh, providing genuine medicines and healthcare products at your doorstep.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Website"><i data-lucide="globe"></i></a>
+            <a href="#" class="social-icon" aria-label="Video"><i data-lucide="video"></i></a>
+            <a href="#" class="social-icon" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.newsletterTitle">Newsletter</h3>
+          <p data-i18n="footer.newsletterDesc">Subscribe to our newsletter for the latest updates and exclusive offers.</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" data-i18n-placeholder="footer.newsletterPlaceholder" placeholder="Your email address" name="email" required>
+            <button type="submit" class="newsletter-button" data-i18n="footer.subscribe">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.servicesTitle">Services</h3>
+          <ul>
+            <li><a href="/pages/services.html" data-i18n="footer.serviceDelivery">Medicine Delivery</a></li>
+            <li><a href="/pages/coming-soon.html?feature=health_consultation" data-i18n="footer.serviceConsultation">Health Consultation</a></li>
+            <li><a href="/pages/upload-prescription.html" data-i18n="footer.servicePrescription">Prescription Upload</a></li>
+            <li><a href="/pages/coming-soon.html?feature=lab_tests" data-i18n="footer.serviceLabTests">Lab Tests</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="footer.serviceProducts">Healthcare Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.quickLinksTitle">Quick Links</h3>
+          <ul>
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/about.html" data-i18n="footer.aboutUs">About Us</a></li>
+            <li><a href="/pages/contact.html" data-i18n="footer.contactUs">Contact Us</a></li>
+            <li><a href="/pages/coming-soon.html?feature=terms" data-i18n="footer.terms">Terms &amp; Conditions</a></li>
+            <li><a href="/pages/coming-soon.html?feature=privacy" data-i18n="footer.privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.categoriesTitle">Categories</h3>
+          <ul id="footerCategories">
+            <li><a href="/pages/medicines.html?category=Pain%20Relief" data-i18n="categories.Pain Relief">Pain Relief</a></li>
+            <li><a href="/pages/medicines.html?category=Vitamins" data-i18n="categories.Vitamins">Vitamins</a></li>
+            <li><a href="/pages/medicines.html?category=Cough%20%26%20Cold" data-i18n="categories.Cough & Cold">Cough &amp; Cold</a></li>
+            <li><a href="/pages/medicines.html?category=Diabetes%20Care" data-i18n="categories.Diabetes Care">Diabetes Care</a></li>
+            <li><a href="/pages/medicines.html?category=Baby%20Care" data-i18n="categories.Baby Care">Baby Care</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3 data-i18n="footer.supportTitle">Support</h3>
+          <ul>
+            <li><a href="/pages/coming-soon.html?feature=faq" data-i18n="footer.faq">FAQ</a></li>
+            <li><a href="/pages/coming-soon.html?feature=shipping_policy" data-i18n="footer.shippingPolicy">Shipping Policy</a></li>
+            <li><a href="/pages/coming-soon.html?feature=returns" data-i18n="footer.returns">Returns &amp; Refunds</a></li>
+            <li><a href="/pages/dashboard.html#tracking" data-i18n="footer.trackOrder">Track Order</a></li>
+            <li><a href="/pages/contact.html" data-i18n="footer.contactSupport">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p data-i18n="footer.copyright">&copy; 2025 MediHome. All Rights Reserved. | Created by Naimul Islam | Dhaka, Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

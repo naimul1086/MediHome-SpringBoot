@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="auth.loginPageTitle">Login - MediHome Online Health Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-card">
+      <div class="auth-top-row">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <div class="auth-top-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <button type="button" class="close-btn" data-i18n-aria="common.close" aria-label="Close"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <h2 class="popup-title" data-i18n="auth.welcomeBack">Welcome Back</h2>
+      <p class="popup-subtitle" data-i18n="auth.loginSubtitle">Sign in to manage orders, prescriptions, and care.</p>
+
+      <div class="flash-messages" id="flashContainer"></div>
+
+      <form id="loginForm" class="popup-form">
+        <div class="form-group">
+          <label for="email" data-i18n="auth.email">Email</label>
+          <input type="email" id="email" name="email" data-i18n-placeholder="auth.emailPlaceholder" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="password" data-i18n="auth.password">Password</label>
+          <input type="password" id="password" name="password" data-i18n-placeholder="auth.passwordPlaceholder" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-submit" id="loginSubmitBtn" data-i18n="auth.loginBtn">Login</button>
+      </form>
+
+      <p class="popup-footer">
+        <span data-i18n="auth.noAccount">Don&rsquo;t have an account?</span>
+        <a href="/pages/signup.html" data-i18n="auth.signupHere">Signup here</a>
+      </p>
+
+      <!-- First-run Admin Setup (visible only when no admin user exists in DB) -->
+      <div class="bootstrap-box" id="bootstrapBox" style="display: none;">
+        <button type="button" class="bootstrap-toggle" id="toggleBootstrapBtn" data-i18n="auth.bootstrapToggle">
+          First-time setup: Create initial Admin account
+        </button>
+        <form id="bootstrapAdminForm" class="popup-form" style="display: none; margin-top: 10px;">
+          <div class="form-group">
+            <label for="bootName" data-i18n="auth.bootName">Admin Name</label>
+            <input type="text" id="bootName" required data-i18n-placeholder="auth.bootNamePlaceholder" placeholder="MediHome Admin">
+          </div>
+          <div class="form-group">
+            <label for="bootEmail" data-i18n="auth.bootEmail">Admin Email</label>
+            <input type="email" id="bootEmail" required data-i18n-placeholder="auth.bootEmailPlaceholder" placeholder="admin@example.com">
+          </div>
+          <div class="form-group">
+            <label for="bootPassword" data-i18n="auth.bootPassword">Admin Password (min 6 chars)</label>
+            <input type="password" id="bootPassword" required minlength="6" data-i18n-placeholder="auth.bootPasswordPlaceholder" placeholder="Strong password">
+          </div>
+          <button type="submit" class="btn-submit" data-i18n="auth.bootSubmit">Create Admin &amp; Sign In</button>
+        </form>
+      </div>
+
+      <button type="button" class="btn-back"><i data-lucide="arrow-left"></i> <span data-i18n="common.goBack">Go Back</span></button>
+    </div>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

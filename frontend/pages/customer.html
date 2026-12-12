@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="customerChat.pageTitle">Customer Live Chat - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="container">
+    <div class="chat-shell">
+      <div id="chatHeader">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <i data-lucide="headset"></i>
+          <span><span data-i18n="customerChat.headerTitle">Chat with MediHome Support</span> (<span id="custNameLabel" data-i18n="common.customerFallback">Customer</span>)</span>
+        </span>
+        <div class="chat-header-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme" style="width:34px;height:34px;min-width:34px;">
+            <i data-lucide="moon"></i>
+          </button>
+          <a href="/pages/dashboard.html" class="btn btn-outline" style="min-height:34px; padding:6px 12px;" data-i18n="common.back">Back</a>
+        </div>
+      </div>
+      <div id="chatMessages"></div>
+      <div id="chatInput">
+        <input type="text" id="messageInput" data-i18n-placeholder="customerChat.placeholder" placeholder="Type your message...">
+        <button type="button" id="sendBtn" data-i18n="common.send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.MediHomeI18n?.ready) await window.MediHomeI18n.ready;
+      const { apiFetch, requireAuth, connectStomp, escapeHtml, showToast } = window.MediHomeAPI;
+      const t = (k, v, fb) => (window.MediHomeI18n ? window.MediHomeI18n.t(k, v, fb) : (fb || k));
+
+      const auth = await requireAuth();
+      if (!auth) return;
+
+      const nameLabelEl = document.getElementById('custNameLabel');
+      if (auth.user.name) {
+        nameLabelEl.removeAttribute('data-i18n');
+        nameLabelEl.textContent = auth.user.name;
+      } else {
+        nameLabelEl.textContent = t('common.customerFallback', null, 'Customer');
+      }
+
+      const chatMessages = document.getElementById('chatMessages');
+      const messageInput = document.getElementById('messageInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const renderedIds = new Set();
+      const messageHistory = [];
+
+      function renderBubble(msgObj) {
+        const isMe = Number(msgObj.senderId) !== 0;
+        const senderLabel = isMe
+          ? t('contact.me', null, 'Me')
+          : t('app.name', null, 'MediHome');
+        const div = document.createElement('div');
+        div.className = `msg-bubble ${isMe ? 'me' : 'other'}`;
+        div.innerHTML = `<strong>${escapeHtml(senderLabel)}:</strong> ${escapeHtml(msgObj.message)}`;
+        chatMessages.appendChild(div);
+      }
+
+      function appendMsg(msgObj) {
+        if (msgObj.id && renderedIds.has(msgObj.id)) return;
+        if (msgObj.id) renderedIds.add(msgObj.id);
+        messageHistory.push(msgObj);
+        renderBubble(msgObj);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      window.addEventListener('medihome:langchange', () => {
+        if (!auth.user.name) {
+          nameLabelEl.textContent = t('common.customerFallback', null, 'Customer');
+        }
+        chatMessages.innerHTML = '';
+        messageHistory.forEach(renderBubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      });
+
+      try {
+        const history = await apiFetch('/chat/history');
+        (history || []).forEach(appendMsg);
+      } catch {}
+
+      let client = null;
+      try {
+        client = await connectStomp({
+          onConnect(stomp) {
+            stomp.subscribe(`/topic/user.${auth.user.id}`, appendMsg);
+          },
+          onError(err) {
+            showToast(err.message || t('adminChat.wsConnecting', null, 'WebSocket error'), 'error');
+          },
+        });
+      } catch (err) {
+        showToast(err.message || t('contact.connectingChat', null, 'Unable to connect to chat'), 'error');
+      }
+
+      function send() {
+        const text = messageInput.value.trim();
+        if (!text || !client) return;
+        client.send('/app/chat.send', {
+          senderId: auth.user.id,
+          senderName: auth.user.name,
+          receiver: 'admin',
+          message: text,
+        });
+        messageInput.value = '';
+      }
+
+      sendBtn.addEventListener('click', send);
+      messageInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') send();
+      });
+    });
+  </script>
+</body>
+</html>

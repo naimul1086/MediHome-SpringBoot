@@ -1,0 +1,35 @@
+# MediHome Phase 01 Migration Checklist
+
+- [x] **Step 1: Full Repository Inspection**
+  - [x] Clone & inspect `app.py` (all 3,817 lines)
+  - [x] Inspect all 20 Jinja2 HTML templates
+  - [x] Inspect all 15 CSS stylesheets & 15 JS files
+  - [x] Inspect all static image assets (`static/images/*`)
+  - [x] Catalog all 14 database tables, constraints, and seed records
+- [x] **Step 2: Pre-Migration Documentation**
+  - [x] `docs/PROJECT_ANALYSIS.md`
+  - [x] `docs/FEATURE_INVENTORY.md`
+  - [x] `docs/API_MAPPING.md`
+  - [x] `docs/DATABASE_MAPPING.md`
+  - [x] `docs/MIGRATION_CHECKLIST.md`
+- [x] **Step 3: Database & Flyway Setup**
+  - [x] PostgreSQL DDL script (`database/schema.sql`) & seed script (`database/seed.sql`)
+  - [x] Flyway `V1__init_schema.sql` & `V2__seed_data.sql`
+- [x] **Step 4: Spring Boot Layered Backend (`backend/`)**
+  - [x] `pom.xml` (Java 21, Spring Boot 3.x, Web, Security, JPA, PostgreSQL, Flyway, Validation, Mail, WebSocket, JJWT, JUnit 5, Mockito)
+  - [x] Entities, Repositories, DTOs, Mappers
+  - [x] Security (JWT filter, `BCryptPasswordEncoder`, role-based access, CORS)
+  - [x] Services (Auth, Email, Home, Medicine, Cart, Checkout, Order/Invoice, Dashboard, Prescription, Review, Contact/Newsletter, Admin, Report/CSV, Chat, Storage)
+  - [x] Controllers & Global Exception Handling
+  - [x] WebSocket STOMP configuration & `ChatWebSocketController`
+  - [x] Unit & Integration Tests (all 15+ end-to-end flows)
+- [x] **Step 5: Independent Frontend (`frontend/`)**
+  - [x] Centralized `frontend/js/api.js` (REST + JWT session + STOMP WebSocket)
+  - [x] Shared auth/header/toast/theme helpers
+  - [x] All 20 independent HTML5 pages (`frontend/index.html`, `frontend/pages/*`)
+  - [x] Preserved CSS stylesheets (`frontend/css/*`) and assets (`frontend/assets/images/*`)
+- [x] **Step 6: Infrastructure, Build & Verification**
+  - [x] `.env.example`, `docker-compose.yml`, `README.md`, `backend/README.md`
+  - [x] `mvn test` and `mvn package` passing
+  - [x] Live Spring Boot startup & end-to-end verification
+  - [x] Feature parity verification report

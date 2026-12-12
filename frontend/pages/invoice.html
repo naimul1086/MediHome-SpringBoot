@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+  <title data-i18n="invoice.pageTitle">Invoice - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="container" style="padding-top: 20px;">
+    <div style="display:flex; justify-content:flex-end; gap:10px;" class="action-buttons">
+      <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="invoice-container">
+    <div class="invoice-content">
+      <div class="invoice-header">
+        <div class="logo-section">
+          <div class="logo">
+            <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img" />
+          </div>
+          <div class="company-info">
+            <h1 data-i18n="app.name">MediHome</h1>
+            <p data-i18n="app.tagline">Your Trusted Online Pharmacy</p>
+          </div>
+        </div>
+        <div class="invoice-details">
+          <div class="invoice-title" data-i18n="invoice.invoiceHeading">INVOICE</div>
+          <div class="invoice-meta">
+            <div class="invoice-meta-item">
+              <span class="invoice-meta-label" data-i18n="invoice.invoiceNum">Invoice #:</span>
+              <span class="invoice-meta-value" id="invNumber">#MH-2025</span>
+            </div>
+            <div class="invoice-meta-item">
+              <span class="invoice-meta-label" data-i18n="invoice.date">Date:</span>
+              <span class="invoice-meta-value" id="invDate">-</span>
+            </div>
+            <div class="invoice-meta-item">
+              <span class="invoice-meta-label" data-i18n="invoice.time">Time:</span>
+              <span class="invoice-meta-value" id="invTime">-</span>
+            </div>
+          </div>
+          <div class="status-badge status-paid" style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:8px; font-size:0.75rem; font-weight:600;">
+            <i data-lucide="check-circle"></i> <span data-i18n="status.paidConfirmed">Paid &amp; Confirmed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="company-details">
+        <h3><i data-lucide="building-2"></i> <span data-i18n="invoice.companyInfo">Company Information</span></h3>
+        <div class="company-details-grid">
+          <div class="detail-item"><i data-lucide="map-pin"></i><div><strong data-i18n="invoice.address">Address:</strong> <span id="compAddress">Dhaka, Bangladesh</span></div></div>
+          <div class="detail-item"><i data-lucide="phone"></i><div><strong data-i18n="invoice.phone">Phone:</strong> <span id="compPhone">+880 1410485621</span></div></div>
+          <div class="detail-item"><i data-lucide="mail"></i><div><strong data-i18n="invoice.email">Email:</strong> <span id="compEmail">info@medihome.com</span></div></div>
+          <div class="detail-item"><i data-lucide="award"></i><div><strong data-i18n="invoice.license">License:</strong> <span id="compLicense">DL-12345-DHAKA</span></div></div>
+        </div>
+      </div>
+
+      <div class="customer-details">
+        <div class="customer-info">
+          <h3><i data-lucide="user"></i> <span data-i18n="invoice.orderedBy">Ordered By</span></h3>
+          <div class="info-grid">
+            <div class="info-item"><span class="info-label" data-i18n="invoice.name">Name:</span><span class="info-value" id="custName">-</span></div>
+            <div class="info-item"><span class="info-label" data-i18n="invoice.phone">Phone:</span><span class="info-value" id="custPhone">-</span></div>
+            <div class="info-item"><span class="info-label" data-i18n="invoice.email">Email:</span><span class="info-value" id="custEmail">-</span></div>
+            <div class="info-item"><span class="info-label" data-i18n="invoice.address">Address:</span><span class="info-value" id="custAddress">-</span></div>
+          </div>
+        </div>
+        <div class="order-info">
+          <h3><i data-lucide="file-text"></i> <span data-i18n="invoice.orderInfo">Order Information</span></h3>
+          <div class="info-grid">
+            <div class="info-item"><span class="info-label" data-i18n="invoice.orderId">Order ID:</span><span class="info-value" id="ordId">-</span></div>
+            <div class="info-item"><span class="info-label" data-i18n="invoice.payment">Payment:</span><span class="info-value" id="ordPayment">-</span></div>
+            <div class="info-item"><span class="info-label" data-i18n="invoice.transaction">Transaction:</span><span class="info-value" id="ordTrx">-</span></div>
+            <div class="info-item"><span class="info-label" data-i18n="invoice.status">Status:</span><span class="info-value" id="ordStatus">-</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-summary">
+        <h3><i data-lucide="wallet"></i> <span data-i18n="invoice.pricingSummary">Pricing Summary</span></h3>
+        <div class="pricing-grid">
+          <div class="pricing-item"><span data-i18n="invoice.subtotal">Subtotal:</span><span id="invSubtotal">৳0.00</span></div>
+          <div class="pricing-item"><span data-i18n="invoice.delivery">Delivery:</span><span id="invDelivery">৳0.00</span></div>
+          <div class="pricing-item"><span data-i18n="invoice.discount">Discount:</span><span id="invDiscount">৳0.00</span></div>
+          <div class="pricing-item"><span data-i18n="invoice.vat">VAT (5%):</span><span id="invTax">৳0.00</span></div>
+          <div class="pricing-item total"><span data-i18n="invoice.total">Total:</span><span id="invTotal">৳0.00</span></div>
+        </div>
+        <div class="amount-in-words">
+          <strong data-i18n="invoice.amountWords">Amount in Words:</strong> <span id="invAmountWords" data-i18n="invoice.zeroTaka">Zero Taka Only</span>
+        </div>
+      </div>
+
+      <div class="table-container" style="margin-bottom:20px;">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th data-i18n="invoice.colProduct">Product</th>
+              <th data-i18n="invoice.colSku">SKU</th>
+              <th data-i18n="invoice.colQty">Quantity</th>
+              <th data-i18n="invoice.colPrice">Price</th>
+              <th data-i18n="invoice.colTotal">Total</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceProductsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="special-notes">
+        <h3><i data-lucide="file-text"></i> <span data-i18n="invoice.specialInstructions">Special Instructions</span></h3>
+        <div class="notes-content" id="invNotes" data-i18n="invoice.noInstructions">No special instructions provided.</div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-code"><i data-lucide="qr-code"></i></div>
+        <div class="qr-info">
+          <h3 data-i18n="invoice.trackTitle">Track Your Order</h3>
+          <p data-i18n="invoice.trackDesc">Use your Order ID to track your delivery status in the dashboard</p>
+          <p><strong data-i18n="invoice.orderId">Order ID:</strong> <span id="qrOrderId">-</span></p>
+          <p><strong data-i18n="invoice.estDelivery">Estimated Delivery:</strong> <span id="invEstDelivery">-</span></p>
+        </div>
+      </div>
+
+      <div class="terms-section">
+        <h3><i data-lucide="shield-check"></i> <span data-i18n="invoice.termsTitle">Terms &amp; Conditions</span></h3>
+        <div class="terms-content">
+          <ol>
+            <li data-i18n="invoice.term1">All medicines are genuine and sourced from authorized distributors.</li>
+            <li data-i18n="invoice.term2">Once delivered, medicines cannot be returned or exchanged.</li>
+            <li data-i18n="invoice.term3">Please check the expiry date before consuming any medicine.</li>
+            <li data-i18n="invoice.term4">Keep medicines out of reach of children.</li>
+            <li data-i18n="invoice.term5">Consult your doctor before taking any medicine.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" class="btn btn-primary" id="printBtn"><i data-lucide="printer"></i><span data-i18n="invoice.printInvoice">Print Invoice</span></button>
+        <button type="button" class="btn btn-secondary" id="downloadBtn"><i data-lucide="download"></i><span data-i18n="invoice.downloadInvoice">Download Invoice</span></button>
+        <button type="button" class="btn btn-outline" id="emailBtn"><i data-lucide="mail"></i><span data-i18n="invoice.emailInvoice">Email Invoice</span></button>
+        <a href="/pages/dashboard.html" id="backConfirmationBtn" class="btn btn-outline"><i data-lucide="arrow-left"></i><span data-i18n="common.goBack">Go Back</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/invoice.js"></script>
+</body>
+</html>

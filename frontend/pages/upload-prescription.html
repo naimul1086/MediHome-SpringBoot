@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+  <title data-i18n="prescription.pageTitle">Upload Prescription - MediHome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-container">
+        <a href="/index.html" class="logo">
+          <img src="/assets/images/logo.png" alt="MediHome Logo" class="logo-img">
+          <span data-i18n="app.name">MediHome</span>
+        </a>
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/medicines.html" data-i18n="nav.medicine">Medicine</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="/pages/services.html" data-i18n="nav.services">Services</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <div class="cart-icon">
+            <a href="/pages/cart.html" data-i18n-aria="nav.cart" aria-label="Shopping Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="common.toggleTheme" aria-label="Toggle color theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-dropdown">
+            <img src="/assets/images/defaultUser.png" alt="User Profile" class="user-profile" id="userProfile">
+            <div class="dropdown-menu" id="dropdownMenu"></div>
+          </div>
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" data-i18n-aria="common.toggleMenu" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flash-messages"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 class="page-title" data-i18n="prescription.heading">Upload Prescription</h1>
+
+      <div class="upload-container">
+        <div class="upload-card">
+          <h2 class="section-title" data-i18n="prescription.detailsTitle">Patient &amp; Prescription Details</h2>
+          <form id="prescriptionForm" enctype="multipart/form-data">
+            <div class="file-upload-area" id="fileUploadArea" style="margin-bottom:20px;">
+              <div class="stat-icon"><i data-lucide="upload-cloud"></i></div>
+              <p class="upload-text" data-i18n="prescription.dropText">Drag &amp; drop your prescription image or PDF here</p>
+              <p class="upload-subtext" data-i18n="prescription.supportedText">Supported formats: PNG, JPG, JPEG, GIF, PDF</p>
+              <button type="button" class="browse-btn" id="browseBtn" data-i18n="prescription.browseFile">Browse File</button>
+              <input type="file" id="fileInput" name="prescriptionFile" accept=".png,.jpg,.jpeg,.gif,.pdf" hidden>
+            </div>
+
+            <div class="file-preview-container" id="filePreviewContainer"></div>
+
+            <div class="form-group">
+              <label for="patientName" class="form-label" data-i18n="prescription.patientName">Patient Name</label>
+              <input type="text" id="patientName" name="patientName" class="form-input" data-i18n-placeholder="prescription.patientNamePlaceholder" placeholder="Enter patient's full name" required>
+            </div>
+            <div class="form-group">
+              <label for="patientAge" class="form-label" data-i18n="prescription.patientAge">Patient Age</label>
+              <input type="number" id="patientAge" name="patientAge" class="form-input" min="0" max="150" data-i18n-placeholder="prescription.patientAgePlaceholder" placeholder="Enter patient age">
+            </div>
+            <div class="form-group">
+              <label for="patientPhone" class="form-label" data-i18n="prescription.phone">Phone Number</label>
+              <input type="tel" id="patientPhone" name="patientPhone" class="form-input" data-i18n-placeholder="prescription.phonePlaceholder" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+              <label for="patientEmail" class="form-label" data-i18n="prescription.email">Email Address</label>
+              <input type="email" id="patientEmail" name="patientEmail" class="form-input" data-i18n-placeholder="prescription.emailPlaceholder" placeholder="Enter email address" required>
+            </div>
+            <div class="form-group">
+              <label for="patientAddress" class="form-label" data-i18n="prescription.deliveryAddress">Delivery Address</label>
+              <input type="text" id="patientAddress" name="patientAddress" class="form-input" data-i18n-placeholder="prescription.deliveryAddressPlaceholder" placeholder="Enter full delivery address" required>
+            </div>
+            <div class="form-group">
+              <label for="specialInstructions" class="form-label" data-i18n="prescription.specialInstructions">Special Instructions (Optional)</label>
+              <textarea id="specialInstructions" name="specialInstructions" class="form-textarea" data-i18n-placeholder="prescription.specialInstructionsPlaceholder" placeholder="Any special instructions for the pharmacist"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitPrescriptionBtn" style="width:100%;" data-i18n="prescription.submitBtn">Submit Prescription</button>
+          </form>
+        </div>
+
+        <div class="upload-info">
+          <h2 class="section-title" data-i18n="prescription.howItWorks">How It Works</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3 data-i18n="prescription.step1Title">Upload Prescription</h3>
+                <p data-i18n="prescription.step1Desc">Take a photo of your prescription or upload an image/PDF file.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3 data-i18n="prescription.step2Title">Our Pharmacist Reviews</h3>
+                <p data-i18n="prescription.step2Desc">Our licensed pharmacist will review your prescription.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3 data-i18n="prescription.step3Title">Get Medicines Delivered</h3>
+                <p data-i18n="prescription.step3Desc">We'll deliver your medicines right to your doorstep.</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-box">
+            <h3 data-i18n="prescription.importantTitle">Important Information</h3>
+            <ul>
+              <li data-i18n="prescription.info1">Only valid prescriptions from registered medical practitioners will be accepted.</li>
+              <li data-i18n="prescription.info2">Ensure the patient name, doctor signature, and medicine list are clearly visible.</li>
+              <li data-i18n="prescription.info3">You can also create an order directly from your uploaded prescription in the Dashboard.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/icons.js"></script>
+  <script src="/js/language.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/upload-prescription.js"></script>
+</body>
+</html>
